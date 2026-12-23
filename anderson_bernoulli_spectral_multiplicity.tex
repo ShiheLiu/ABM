@@ -1,0 +1,2229 @@
+% !TeX program = pdflatex
+\documentclass[11pt,reqno,twoside]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts,amssymb,amsmath,amsthm,mathtools,mathrsfs}
+\usepackage{geometry,indentfirst,enumitem,microtype,needspace}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Spectral multiplicity for the Anderson--Bernoulli model},pdfauthor={}}
+\geometry{a4paper,textwidth=157mm,textheight=236mm,centering,headheight=13pt,headsep=16pt,footskip=25pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\linespread{1.085}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=5000
+\hfuzz=0pt
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  {\z@}{.5\baselineskip plus .05\baselineskip minus .1\baselineskip}%
+  {-.5em}{\normalfont\itshape}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{9\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{6\baselineskip}}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ct}{\mathrm C}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\adj}{\mathrm{adj}}
+\newcommand{\trp}{\mathsf{T}}
+
+\newcommand{\sg}{\mathrm{s}}
+\newcommand{\M}{\mathbb M}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lat}{\Z^d}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\av}{av}
+
+\begin{document}
+
+\title[Spectral multiplicity for the Anderson--Bernoulli model]
+ {Spectral multiplicity for the\\ Anderson--Bernoulli model}
+\author{}
+\date{}
+
+\begin{abstract}
+We study the nonnegative discrete Laplacian on \(\lat\) perturbed
+by a random potential whose values are independent and equal to
+\(0\) or \(\lambda\) with probability \(1/2\) each.
+For every \(d\ge2\) and each fixed \(0<\lambda<\infty\), almost surely
+the singular spectrum has multiplicity at most one and the absolutely
+continuous spectrum, if present, has infinite multiplicity, with the
+coordinate density matrix on every cube having rank equal to the size
+of its inner boundary almost everywhere on the absolutely continuous
+carrier.
+The proof of simplicity combines a count of exact zeros with a
+comparison of singular densities against a common measure after
+changes at three sites, while the rank formula follows from stability
+in probability of finite ranks under a distant change of the potential.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Consider the random Schr\"odinger operator
+\begin{equation}\label{eq:model}
+ H_{\lambda,\omega}=2d\Id-A_{\adj}+\lambda\diag(\omega_x)
+ \quad\text{on }\ell^2(\lat),\qquad
+ (A_{\adj}u)(x)=\sum_{\|y-x\|_1=1}u(y).
+\end{equation}
+On \(\Omega=\{0,1\}^{\lat}\) we take the product measure \(\PP\) for which
+\(\PP(\omega_x=0)=\PP(\omega_x=1)=1/2\). We fix \(d\ge2\) and a finite
+\(\lambda>0\), and write \(H_\omega=H_{\lambda,\omega}\).
+The equation at a site gives a linear relation between the spectral
+coordinates at that site and its neighbors. Our question is how many
+independent coordinates remain at a given energy. The answer depends
+on the spectral type, even when the two types cannot be separated by
+intervals.
+
+For the coordinate vectors \(\delta_x\), a Borel set \(J\subset\R\)
+and strictly positive weights \(w_x\) with \(\sum_xw_x=1\), let
+\begin{equation}\label{eq:measures}
+ \mu^\omega_{xy}(J)=
+ \langle\delta_x,\ind_J(H_\omega)\delta_y\rangle,\qquad
+ \nu_\omega=\sum_x w_x\mu^\omega_{xx}.
+\end{equation}
+All inner products are linear in the second argument.
+Each spectral projection commutes with complex conjugation, so the
+measures in \eqref{eq:measures} are real. The equality
+\(\nu_\omega(J)=\sum_xw_x\|\ind_J(H_\omega)\delta_x\|^2\)
+shows that \(\nu_\omega(J)=0\) exactly when the spectral projection
+vanishes. Thus \(\nu_\omega\) represents the maximal spectral type,
+independently of the choice of positive weights.
+
+Subscripts \(\ac\) and \(\sg\) denote the absolutely continuous and
+singular parts relative to Lebesgue measure. We use two densities,
+\[
+ W^\omega_{xy}=\frac{\dd\mu^\omega_{xy}}{\dd\nu_\omega},
+ \qquad
+ \rho^\omega_{xy}=\frac{\dd(\mu^\omega_{xy})_{\ac}}{\dd E}.
+\]
+For a kernel \(K\), its principal matrix on a finite set \(F\) is
+\(K_F=(K_{xy})_{x,y\in F}\). A cube is a product of \(d\) nonempty
+finite integer intervals of the same cardinality, called its side.
+Its inner boundary \(\partial Q\) consists of the sites in \(Q\)
+with a nearest neighbor outside \(Q\). Write \(Q^\circ=Q\setminus\partial Q\).
+
+\subsection{Main results}
+
+\begin{theorem}\label{thm:main}
+For each integer \(d\ge2\) and each fixed \(0<\lambda<\infty\) there
+is a deterministic Borel set \(\mathcal S\subset[0,4d+\lambda]\)
+such that almost surely the following assertions hold for \eqref{eq:model}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The restriction to the entire singular spectral subspace has
+multiplicity at most one. In particular every eigenvalue is simple.
+\item The measure \((\nu_\omega)_{\ac}\) is equivalent to
+\(\ind_{\mathcal S}(E)\,\dd E\). For Lebesgue-almost every
+\(E\in\mathcal S\), simultaneously for every cube \(Q\),
+\(\rho^\omega_{\partial Q}(E)\) is positive definite and
+\begin{equation}\label{eq:cube}
+ \begin{aligned}
+  \rank\rho^\omega_Q(E)&=|\partial Q|,\\
+  \ker\rho^\omega_Q(E)&=\Span\{(H_\omega-E)\delta_x:x\in Q^\circ\}.
+ \end{aligned}
+\end{equation}
+The vectors on the right are supported in \(Q\). The spectral
+multiplicity is infinite almost everywhere on the absolutely
+continuous part.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:pair}
+Almost surely, for \(\nu_\omega\)-almost every \(E\) and every pair of
+neighbors \(x,y\),
+\begin{equation}\label{eq:pair}
+ \frac{\dd(\nu_\omega)_{\ac}}{\dd\nu_\omega}(E)
+   =\ind_{\{\det W^\omega_{\{x,y\}}(E)>0\}} .
+\end{equation}
+In fact the identity holds simultaneously for all distinct \(x,y\).
+The spectral subspace of multiplicity at least two coincides with
+the absolutely continuous subspace.
+\end{corollary}
+
+\begin{remark}\label{rem:scope}
+Theorem~\ref{thm:main}(i) includes the singular continuous part.
+It leaves open whether a given coordinate generates the singular
+subspace. Part (ii) allows \(|\mathcal S|=0\), where \(|\cdot|\)
+on the energy axis denotes Lebesgue measure. It imposes no separation
+between the closed supports of the two types. The probability-one
+event may depend on \(d\) and \(\lambda\).
+\end{remark}
+
+There is a useful interpretation of the kernel in \eqref{eq:cube}.
+Given a finite set \(F\), extend vectors on \(F\) by zero to the
+lattice. At the energies of part (ii), every relation on \(F\) is
+the image under \(H_\omega-E\) of a finitely supported function.
+The support of the latter need not be prescribed in advance.
+
+\subsection{Related work}
+
+For the Anderson model with an absolutely continuous single-site
+law, Simon~\cite{Si} proved cyclicity of coordinate vectors in the
+localized regime. Jak\v{s}i\'c and Last~\cite[Theorem~1.2]{JL}
+proved simplicity of singular spectrum for Anderson-type operators
+with independent, absolutely continuously distributed couplings.
+Their discussion also gives a way of detecting absolutely continuous
+spectrum through multiplicity. For the two-point distribution a
+set of exceptional coupling values of Lebesgue measure zero could
+contain both available values. We shall use the equal probabilities
+of the two choices to average over changes at several sites.
+
+A second ingredient comes from the study of zeros of solutions of
+the discrete Schr\"odinger equation. In their work on localization
+at a spectral edge, Ding and Smart~\cite[Theorem~1.6]{DS} obtained
+a probabilistic lower bound on the number of sites in a square at
+which a solution exceeds a prescribed threshold in modulus.
+Li and Zhang~\cite[Theorem~1.3]{LZ} established a deterministic
+estimate in dimension three. For a probabilistic unique continuation
+estimate in general dimension see Li, Liu and Zhang~\cite[Theorem~3.2]{LLZ}.
+Here the relevant threshold is exactly zero. This allows us to count
+also the edges on which the support indicator changes, uniformly in
+the strengths of up to two point sources. We give the arguments for
+these estimates below.
+
+\subsection{Main ideas and new ingredients of the proof}
+
+\paragraph{Two measures associated with a cube.}
+For a finite cube \(U\), keep the potential outside \(U\) fixed.
+The singular parts of the maximal types for the \(2^{|U|}\)
+fillings can all be differentiated against their average. We call
+a site active at an energy if its diagonal singular density against
+this average is positive. For a fixed energy typical of the average
+measure the mean fraction of active sites under a uniform filling of
+a cube of radius \(N\) is at most \(\ct_d(\log N)^{-\gamma_d}\)
+for some \(\gamma_d>0\).
+
+There is a difficulty in using this estimate. Sampling the energy
+from the singular measure of the actual operator weights the fillings
+by their densities, which may be very large. To remove these weights
+we use a second measure. The orthogonal complement of the cyclic
+subspace generated by the sites in \(U\) carries the same operator
+for every filling. On a spectral fiber of dimension at least two,
+if the coordinates in \(U\) span at most one direction, the common
+complement retains a positive fraction of the spectral mass. The
+fraction can be chosen independently of the cube. If the coordinates
+in \(U\) span two directions, a change at one site produces an
+inactive site while another site stays active. Such pairs are sparse
+under spatial averaging, by the bound on edges where the indicator
+changes. These alternatives allow us to test the uniform estimate
+against the actual singular measure.
+
+\paragraph{Zeros and changes of the potential.}
+To count zeros we solve the equation in one coordinate direction
+and reveal the potential along diagonal lines. A zero at a site
+imposes a linear constraint on the initial data. We record only the
+constraints that lower the dimension of the space of possible data.
+For a prescribed record, the remaining zeros can be estimated
+conditionally along the lines. This separation is essential since
+the initial data of a spectral solution may depend on the whole
+potential. A polynomial rank test permits the energy itself to
+depend on the potential.
+
+Mark a site \(i\) when changing its bit makes it active. A singular
+spectral column after the change can be normalized to give a solution
+\(v_i\) of the original equation with a unit source at \(i\).
+Comparisons between fillings give \(v_i(k)=v_k(i)\) at marked
+sites. A comparison involving three changes bounds the number of
+possible values of \(v_r(i)/v_{r'}(i)\) away from exceptional pairs.
+Consider a block where the responses of the marks are nowhere zero.
+For two marks \(i,k\) in the same small subcube, the determinant
+\[
+ \begin{vmatrix}
+ v_r(i)&v_{r'}(i)\\
+ v_r(k)&v_{r'}(k)
+ \end{vmatrix}
+\]
+can be nonzero only if a ratio changes on that subcube or a pair
+is exceptional. On marked sites \(r'\), symmetry identifies the
+determinant up to sign with the restriction of a solution having
+sources at \(i,k\). The support estimate for this solution gives a
+lower bound for the frequency of nonzero determinants. We weight
+these two counts by the inverse
+square of the local density of marks. Their comparison forces the
+second moment of that density to increase by a fixed factor under
+successive subdivisions unless the mean is already small.
+
+\paragraph{Relations on the absolutely continuous part.}
+At a typical Lebesgue energy in \(\mathcal S\), changing a distant
+bit alters the rank of a fixed finite density matrix with probability
+tending to zero. This uses
+approximation of the rank itself by functions of finitely many
+coordinates. In a Gram representation of the density matrix the
+same change adds multiples of one distant vector to the local
+vectors. With high probability the distant vector lies outside
+their span, so each old relation must annihilate a column of the
+Green function. For the boundary of a cube one can choose distant
+columns whose determinant has a unique leading term at infinity.
+Analytic uniqueness then excludes all boundary relations.
+
+\subsection{Outline of this paper}
+
+Section~\ref{sec:kernels} compares singular spectral densities under
+finite changes of the potential. Section~\ref{sec:zeros} treats exact
+zeros of solutions. We count active sites under uniform fillings in
+Section~\ref{sec:count} and pass to the singular measure of the
+operator in Section~\ref{sec:singular}. Section~\ref{sec:ac} studies
+the absolutely continuous density by changes at distant sites.
+Section~\ref{sec:proof} proves the main results.
+
+\subsection{Some notation in the paper}
+
+We write \(x\sim y\) if \(\|x-y\|_1=1\), and \(e_1,\ldots,e_d\)
+for the positive coordinate steps. For an integer \(R\ge0\),
+\(Q_R(a)=\{x\in\lat:\|x-a\|_\infty\le R\}\) and \(Q_R=Q_R(0)\).
+On a finite set \(|\cdot|\) denotes cardinality. For a positive
+semidefinite kernel its rank is the supremum of the ranks of its
+finite principal matrices. Matrix norms are operator norms for the
+Euclidean norm. We write \(B^{\trp}\) and \(B^*\) for transpose
+and adjoint, \(\Re B=(B+B^*)/2\) and \(\Im B=(B-B^*)/(2\ii)\).
+For symmetric matrices these are the entrywise real and imaginary
+parts. Unless a base is indicated, logarithms are natural.
+Positive constants \(c_d,\ct_d\) may change from line to line
+and depend only on \(d\). Additional dependences are indicated
+by subscripts.
+
+\section{Spectral kernels and finite changes of the potential}\label{sec:kernels}
+
+\subsection{Measurable densities and spectral fibers}
+
+The bound \(\|A_{\adj}\|\le 2d\) follows by summing the coordinate
+shifts. Hence \(0\le H_\omega\le(4d+\lambda)\Id\). Matrix elements
+of polynomials in \(H_\omega\) between coordinate vectors depend
+on finitely many bits. Uniform approximation on \([0,4d+\lambda]\),
+followed by the monotone class theorem, gives measurability for
+bounded Borel functions of \(H_\omega\).
+
+Write \(M_\omega=(\nu_\omega)_{\sg}\). To choose versions jointly
+measurable in \((\omega,E)\), use \(I_r(E)=[E-r,E+r]\) and the set
+\[
+ D_\omega=\left\{E:
+   \lim_{n\to\infty}\frac{\nu_\omega(I_{1/n}(E))}{2/n}=\infty\right\}.
+\]
+The differentiation theorem for measures, applied to length relative
+to \(\nu_\omega\) and conversely, shows that \(D_\omega\) is Lebesgue
+null and carries \(M_\omega\). Integrating the indicators of the
+intervals against measurable kernels proves joint measurability of
+the interval masses. Thus restriction to \(D_\omega\) selects the
+singular part of every coordinate measure. Ratios of interval masses
+give measurable versions of all the derivatives in use, with zero
+assigned when the quotient has no finite limit or has zero denominator
+at arbitrarily large \(n\).
+
+We briefly describe the resulting spectral representation. Suppress
+\(\omega\) and work first with \(\nu\). For \(\nu\)-almost every \(E\)
+the matrix \(W_F(E)\) is positive semidefinite for every finite \(F\).
+Indeed, for vectors \(a\) with rational real and imaginary parts,
+\(a^*W_Fa\) is the derivative of the positive measure of
+\(\sum_{x\in F}a_x\delta_x\). Countability and continuity in \(a\)
+suffice. By monotone convergence,
+\begin{equation}\label{eq:trace}
+                  \sum_x w_x W_{xx}(E)=1
+                  \quad\text{for }\nu\text{-almost every }E .
+\end{equation}
+Taking the quotient of finitely supported vectors by the null space
+of the form \(W(E)\) and completing gives a Hilbert space with
+generators \(\phi_x(E)\) and Gram matrix \(W(E)\). The measurable
+Gram entries define a measurable field, for instance by orthogonalizing
+the generators in a fixed order and omitting zero residuals.
+
+The assignment
+\[
+  \ind_J(H)\delta_x\longmapsto\ind_J(E)\phi_x(E)
+\]
+extends linearly to an isometry by \eqref{eq:measures}. Its range is
+dense in the direct integral over \(\nu\). Indeed, orthogonality to
+all the indicated sections makes the inner product with each
+\(\phi_x(E)\) vanish almost everywhere, by integration over \(J\).
+The extension is therefore unitary and intertwines \(H\) with
+multiplication by \(E\). In particular,
+\begin{equation}\label{eq:fiberrank}
+ \text{spectral multiplicity at }E
+     =\sup_{F\text{ finite}}\dim\Span\{\phi_x(E):x\in F\}
+     =\rank W(E)
+\end{equation}
+almost everywhere for \(\nu\). On the singular part,
+\(W_{xy}=\dd(\mu_{xy})_{\sg}/\dd M\), \(M\)-almost everywhere.
+On the absolutely continuous part, with \(f=\dd\nu_{\ac}/\dd E\),
+\begin{equation}\label{eq:acchange}
+  f=\sum_x w_x\rho_{xx},\qquad \rho=fW
+       \quad\text{Lebesgue-almost everywhere on }\{0<f<\infty\}.
+\end{equation}
+In particular \(\rho\) is positive semidefinite there and vanishes
+almost everywhere on \(\{f=0\}\).
+
+For each \(x,y\), integrating \(t\) against \(\mu_{xy}\) on \(J\)
+and applying \eqref{eq:model} to \(\delta_x\) gives
+\[
+ \int_J t\,\dd\mu_{xy}(t)
+    =(2d+\lambda\omega_x)\mu_{xy}(J)-\sum_{z\sim x}\mu_{zy}(J).
+\]
+Taking derivatives, for \(L=W\) relative to \(\nu\) or \(L=\rho\)
+relative to length we obtain
+\begin{equation}\label{eq:equation}
+ (2d+\lambda\omega_x-E)L_{xy}(E)=\sum_{z\sim x}L_{zy}(E)
+ \quad\text{for all }x,y
+\end{equation}
+off one null set for the corresponding measure. This is a pointwise
+equation on the lattice. The columns need not be square summable.
+
+\subsection{A common reducing subspace}
+
+For a finite set \(U\) let
+\[
+ \cyc_U=\overline{\Span}\{H^n\delta_x:x\in U,\ n\ge0\}.
+\]
+If \(H'\) differs from \(H\) only on the diagonal in \(U\), then
+\((H'-H)\ell^2(\lat)\subset\Span\{\delta_x:x\in U\}\).
+Consequently \(\cyc_U\) is invariant under \(H'\) and contains the
+corresponding cyclic subspace for \(H'\). Interchanging the operators
+gives equality. Since both are self-adjoint, the subspace reduces
+both, and on \(\cyc_U^\perp\) the two operators agree.
+
+In the representation above, orthogonal projection onto \(\cyc_U\)
+acts as
+\begin{equation}\label{eq:cyclic}
+    \pi_U(E)=\text{orthogonal projection onto }
+                     \Span\{\phi_x(E):x\in U\}.
+\end{equation}
+Indeed a section \(g\) orthogonal to the polynomial multiples of
+\(\phi_x\) gives the finite measure
+\(\langle g(E),\phi_x(E)\rangle\,\dd\nu(E)\) with all moments zero.
+Polynomial density on the spectral interval makes the measure zero.
+The converse follows by integration. This identifies the orthogonal
+complement and proves \eqref{eq:cyclic}, also on restriction to each
+spectral part.
+
+\subsection{Orthogonality for two configurations}
+
+Consider a finite family \(H_s\) with configurations differing only
+on a finite set. Choose a finite singular measure \(\sigma\)
+dominating every \(M_s\), for example their sum. With \(W^s\)
+defined using the corresponding \(\nu_s\), let
+\begin{equation}\label{eq:commonreference}
+ m_s=\frac{\dd M_s}{\dd\sigma},\qquad
+ K^s_{xy}=\frac{\dd(\mu^s_{xy})_{\sg}}{\dd\sigma}=m_s W^s_{xy}.
+\end{equation}
+On \(\{m_s=0\}\) take \(K^s=0\). On \(\{m_s>0\}\) every
+\(M_s\)-almost everywhere identity holds \(\sigma\)-almost everywhere.
+Hence all positivity statements and the equations
+\eqref{eq:equation} for the \(K^s\) hold simultaneously off a
+single \(\sigma\)-null set. The following orthogonality is a form of
+the vector mutual singularity of Liaw and Treil~\cite[Section~6]{LT}.
+We give the proof for diagonal changes of either sign.
+
+\begin{lemma}\label{lem:compare}
+Let \(F\) be the set of sites at which \(H_s-H_t\) has nonzero
+diagonal entries, denoted by \(D_x\). For \(\sigma\)-almost every
+\(E\) and all real linear combinations \(u,v\) of columns of
+\(K^s,K^t\), respectively,
+\begin{equation}\label{eq:orth}
+                  \sum_{x\in F} D_xu(x)v(x)=0 .
+\end{equation}
+If \(F=\{i\}\), at most one of \(K^s_{ii},K^t_{ii}\) is positive.
+Where \(K^s_{ii}>0\),
+\begin{equation}\label{eq:drop}
+ K^t_{xy}=K^s_{xy}-\frac{K^s_{xi}K^s_{iy}}{K^s_{ii}}
+             \qquad(x,y\in\lat).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a finite real measure \(\tau\) write
+\[
+  P_\eta\tau(E)=\int\frac{\eta}{(t-E)^2+\eta^2}\,\dd\tau(t)
+                 \qquad(\eta>0).
+\]
+Here \(\tau\) may be signed. At \(\sigma\)-almost every \(E\),
+differentiation of length gives
+\(2\eta/\sigma(I_\eta(E))\to0\), so that
+\(P_\eta\sigma(E)\ge \sigma(I_\eta(E))/(2\eta)\to\infty\).
+If \(b\) is the derivative of the part of \(\tau\) absolutely
+continuous with respect to \(\sigma\), at a differentiation point
+we have
+\[
+ |(\tau-b\sigma)(I_r(E))|\le\eps\sigma(I_r(E))
+                     \qquad (0<r<r_0)
+\]
+for some \(r_0=r_0(E,\eps)>0\). The identity
+\[
+ \frac{\eta}{s^2+\eta^2}
+    =\int_{|s|}^{\infty}\frac{2\eta r}{(r^2+\eta^2)^2}\,\dd r
+\]
+bounds \(|P_\eta(\tau-b\sigma)(E)|\) by
+\(\eps P_\eta\sigma(E)+\|\tau-b\sigma\|_{\mathrm{TV}}
+\eta/(r_0^2+\eta^2)\), where the norm is total variation.
+Thus \(P_\eta\tau/P_\eta\sigma\to b\). For coordinate measures the
+part absolutely continuous with respect to length has derivative
+zero against \(\sigma\).
+
+Suppose \(F\ne\varnothing\). Denote by \(G,G'\) the compressions
+to \(F\) of the resolvents of \(H_t,H_s\) at \(E+\ii\eta\) and let
+\(Y=\Im G,\ Y'=\Im G'\). Both imaginary parts are positive definite,
+since for \(a\in\C^F\) extended by zero,
+\[
+ a^*Ya=\eta\|(H_t-E-\ii\eta)^{-1}a\|^2 .
+\]
+For \(D=\diag(D_x)_{x\in F}\) the matrix \(D^{-1}+G\) is invertible
+by strict positivity of its imaginary part. With \(B=I+DG\) the
+resolvent identity \(G'=G-G'DG\) gives
+\begin{equation}\label{eq:congruence}
+ G'=GB^{-1},\qquad
+ B^*Y'B=\frac{B^*G-G^*B}{2\ii}=Y .
+\end{equation}
+Here \(B^*G=G+G^*DG\), so the quadratic terms cancel. In particular,
+for \(A=(Y')^{1/2}DY^{1/2}\) we have
+\[
+ A^*A=R^*R,\qquad
+ R=Y^{1/2}B^{-1}DY^{1/2}
+  =\big[Y^{-1/2}(D^{-1}+\Re G)Y^{-1/2}+\ii I\big]^{-1}.
+\]
+The real part in brackets is self-adjoint, whence
+\(\|A\|=\|R\|\le1\).
+
+The Poisson limits give \(Y'/P_\eta\sigma\to K^s_F\) and
+\(Y/P_\eta\sigma\to K^t_F\). Dividing \(A\) by \(P_\eta\sigma\)
+and using continuity of positive square roots gives
+\[
+                  (K^s_F)^{1/2}D(K^t_F)^{1/2}=0 .
+\]
+No limiting density has been inverted. If \(a\in\ker K^s_F\),
+the corresponding combination of Gram vectors vanishes and hence
+\(a^*K^s_{F y}=0\) for every \(y\). The restricted columns therefore
+belong to \(\ran K^s_F=\ran(K^s_F)^{1/2}\), and the same holds for
+\(t\). This proves \eqref{eq:orth}.
+
+For a single site, taking the two \(i\)-columns in \eqref{eq:orth}
+gives \(K^s_{ii}K^t_{ii}=0\). On \(\{K^s_{ii}>0\}\), the part of
+the density for \(s\) contributed by \(\cyc_{\{i\}}\) equals
+\(K^s_{xi}K^s_{iy}/K^s_{ii}\) by \eqref{eq:cyclic} and
+\eqref{eq:commonreference}. For \(t\) this contribution is zero.
+Indeed either \(m_t=0\), or the generating vector for the cyclic
+fiber at \(i\) vanishes. The complementary contributions agree
+as measures, since the projection and the restricted operator are
+common to the two configurations. Subtracting their densities gives
+\eqref{eq:drop}.
+\end{proof}
+
+\subsection{Responses to changes at one and three sites}
+
+Fix the exterior of a finite set \(U\) and use all fillings of \(U\)
+as the family in \eqref{eq:commonreference}. Work at an energy where
+the preceding identities hold for every pair of fillings. Relative
+to a base configuration \(\omega\), superscripts \(i,ir,irj\)
+indicate reversal of the bits at the listed sites. We omit the
+superscript for the base. Define
+\begin{equation}\label{eq:marks}
+ A=\{x\in\lat:K_{xx}>0\},\qquad P=\{i\in U:K^i_{ii}>0\},
+ \qquad d_i=\lambda(1-2\omega_i).
+\end{equation}
+The sites of \(A\) are active and those of \(P\) are marked.
+Lemma~\ref{lem:compare} gives \(A\cap P=\varnothing\).
+For \(i\in P\) the response
+\begin{equation}\label{eq:unit}
+ v_i(x)=-\frac{K^i_{xi}}{d_iK^i_{ii}}
+ \quad\text{satisfies}\quad
+ d_iv_i(i)=-1,\qquad (H_\omega-E)v_i=\delta_i ,
+\end{equation}
+by \eqref{eq:equation} for \(H_{\omega^i}=H_\omega+
+d_i\delta_i\delta_i^*\). Moreover \(v_i(x)\ne0\) if
+\(K_{xx}=0<K^i_{xx}\), by \eqref{eq:drop} with the flipped
+configuration first. Comparing two single changes at distinct
+\(i,k\in P\) gives
+\begin{equation}\label{eq:sym}
+ 0=d_i v_i(i)v_k(i)-d_k v_i(k)v_k(k)=v_i(k)-v_k(i).
+\end{equation}
+
+\begin{lemma}\label{lem:three}
+Let \(i,k,r,j\) be distinct sites in \(U\), with \(i,k,r\in P\).
+If \(v_i(r)v_k(r)v_r(j)\ne0\) and \(j\in P^{ir}\cap P^{kr}\),
+then
+\begin{equation}\label{eq:ratio}
+                  \frac{v_i(j)}{v_i(r)}=\frac{v_k(j)}{v_k(r)}.
+\end{equation}
+Here \(P^{ir}\) denotes the marks recomputed with \(\omega^{ir}\)
+as base. The site \(j\) need not belong to \(P\).
+\end{lemma}
+
+\begin{proof}
+The two marking conditions say \(K^{irj}_{jj},K^{krj}_{jj}>0\).
+Normalize the \(j\)-columns of these kernels to give \(z,z'\)
+with \(d_jz(j)=d_jz'(j)=1\). Abbreviate
+\[
+ a=v_i(r),\quad b=v_k(r),\quad c=v_r(j),\quad
+ x=v_i(j),\quad y=v_k(j),\quad g=v_i(k).
+\]
+By \eqref{eq:orth} and \eqref{eq:sym}, comparison of \(z\) with
+\(v_i,v_r,v_k\), in that order, gives
+\[
+ \begin{aligned}
+ a d_rz(r)+x&=0,\\
+ a d_iz(i)+c&=0,\\
+ g d_iz(i)+b d_rz(r)+y+z(k)&=0 .
+ \end{aligned}
+\]
+The last term is \(-d_kz(k)v_k(k)=z(k)\). Since \(ab\ne0\),
+these equations and their counterparts with \(i,k\) interchanged
+give
+\[
+ \begin{aligned}
+ d_i z(i)&=-c/a,& z(k)&=(gc+bx)/a-y,\\
+ d_k z'(k)&=-c/b,& z'(i)&=(gc+ay)/b-x .
+ \end{aligned}
+\]
+The two triple changes differ only at \(i,k\), so
+\(d_i z(i)z'(i)=d_k z(k)z'(k)\). Cancelling \(c\ne0\) gives
+\(b z'(i)=a z(k)\), or
+\[
+                     gc+ay-bx=gc+bx-ay .
+\]
+Thus \(ay=bx\), proving \eqref{eq:ratio} even if one of \(x,y,g\)
+vanishes.
+\end{proof}
+
+\section{Exact zeros of lattice solutions}\label{sec:zeros}
+
+In a cube \(B\) a local solution of \((H_\omega-E)u=f\) is a
+function on \(B\) satisfying the equation at every site of
+\(B^\circ\). We call the sites of \(B^\circ\) where \(f\ne0\)
+sources. The central half of \(B\) consists of the sites at
+maximum coordinate distance strictly less than \(L/4\) from its
+geometric center, where \(L\) is the side of \(B\). For a set \(S\)
+and a function \(u\) write
+\[
+ b_B(S)=\#\{\{x,y\}\subset B:x\sim y,\ \ind_S(x)\ne\ind_S(y)\},
+ \qquad S(u)=\{x:u(x)\ne0\}.
+\]
+We estimate \(b_B(S(u))\) and \(|S(u)\cap B|\) by revealing the same
+variables in two ways. Testing one value on each diagonal line will
+give a lower bound for the support. Testing every value will give
+an upper bound for its edge boundary.
+
+\subsection{Linear forms along a diagonal}
+
+By translation we begin with \(Q_R\), \(R\ge3\). Fix a set
+\(F\subset Q_{R-1}\) of \(k\le2\) possible sources. It suffices to
+work over the reals. On a finite cube a real linear combination of
+the real and imaginary parts of a complex solution preserves every
+nonzero value of the solution and its right hand side in the sense
+of support, by avoiding finitely many proper lines of coefficients.
+
+Use the sets
+\[
+ B_R=Q_R\setminus Q_{R-2},\qquad
+ I_R=Q_R\setminus(Q_{R-1}+e_1)\subset B_R .
+\]
+The values of \(u\) on \(I_R\) and of \(f\) on \(F\) form an input
+vector \(v\) of dimension \(|I_R|+k\le\ct_d R^{d-1}\).
+Solving the equation at \(s\in Q_{R-1}\) for \(u(s+e_1)\) in order
+of increasing first coordinate determines all remaining values.
+We regard each value as a row acting on the input. Its entries are
+polynomials in \(E\) over \(\mathbb Q(\lambda)\) of degree at most
+\(2R\), since the recursion advances by one layer and increases the
+degree by at most one at each step.
+
+Let \(\kappa(s)=s_1-s_2\). The row for \(u(s)\) depends only on bits
+at sites \(t\) with \(\kappa(t)<\kappa(s)\). In fact, in solving
+at \(s-e_1\), the potential used has index \(\kappa(s)-1\) and the
+only other value at index \(\kappa(s)\) is \(u(s-e_1-e_2)\), whose
+first coordinate is smaller. Induction in that coordinate proves
+the claim, since input rows are deterministic.
+
+Partition \(Q_{R-1}\) into lines parallel to \(e_1+e_2\). Reveal
+their bits in increasing order of \(\kappa\), breaking ties by a
+fixed order of the remaining \(d-2\) coordinates. On one line write
+\[
+ s_j=(j,j-\kappa,\zeta),\quad a\le j\le b,\qquad
+ U_j=u(s_j),\quad T_j=u(s_j+e_1),\quad T_{a-1}=u(s_a-e_2).
+\]
+In this notation rows satisfy
+\begin{equation}\label{eq:line}
+ \begin{aligned}
+ T_j+T_{j-1}&=F_j+\lambda\omega_{s_j}U_j,\\
+ F_j&=(2d-E)U_j-u(s_j-e_1)-u(s_j+e_2)-f(s_j)\\
+    &\hspace{1.5em}-\sum_{\ell=3}^d
+              \big(u(s_j+e_\ell)+u(s_j-e_\ell)\big).
+ \end{aligned}
+\end{equation}
+All \(F_j,U_j\) are known before the line is revealed.
+At \(s_a\) one of the first two coordinates equals \(-R+1\), so
+\(s_a-e_2\in I_R\). At \(s_b\) one of them equals \(R-1\), so
+\(s_b+e_1\in B_R\). The latter sites are distinct for different
+lines. Within each line reveal the bits in increasing order of \(j\).
+
+\begin{lemma}\label{lem:anti}
+Fix \(E\) and a segment \(p\le j\le q\) of a line. At its start,
+let \(\mathcal F\) be the information already revealed and let
+\(V\) be an \(\mathcal F\)-measurable subspace of the input space.
+With \(V\) fixed on the segment and \(m=\#\{j: p\le j\le q,\
+U_j|_V\ne0\}\),
+\begin{equation}\label{eq:anti}
+      \PP(T_q|_V=0\mid\mathcal F)\le(1+m)^{-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The preceding target \(T_{p-1}\) is an input row or is already
+known. Iteration of \eqref{eq:line} gives
+\[
+ T_q=(-1)^{q-p+1}T_{p-1}
+       +\sum_{j=p}^q(-1)^{q-j}(F_j+\lambda\omega_{s_j}U_j).
+\]
+After restriction to \(V\), the random part is a sum of \(m\)
+independent fair bits multiplied by nonzero known rows. For \(m>0\)
+evaluate at a vector of \(V\) outside their kernels, then complement
+the bits with negative coefficients. Subsets giving any prescribed
+scalar value form an antichain. For a uniform ordering of \(m\)
+elements at most one initial segment belongs to the antichain.
+Each prescribed set of size \(j\) occurs as an initial segment
+with probability \(\binom mj^{-1}\). This proves the bound of
+Sperner~\cite{Sp} and gives probability at most
+\(a_m=2^{-m}\binom m{\lfloor m/2\rfloor}\).
+Since \(a_0=1\) and
+\[
+ \frac{a_{2j+2}}{a_{2j}}=\frac{2j+1}{2j+2}
+     \le\sqrt{\frac{2j+1}{2j+3}},\qquad a_{2j+1}=a_{2j+2},
+\]
+we obtain \eqref{eq:anti} for all \(m\ge0\).
+\end{proof}
+
+\subsection{Recording independent zero constraints}
+
+The input vector may be chosen after all bits have been revealed.
+Start with a coordinate subspace \(V=V_0\) containing the input and
+test a prescribed list of targets \(T_j\) in the order of revelation.
+At a test with \(T_j(v)=0\) and \(T_j|_V\ne0\), record the position
+and replace the current \(V\) by \(V\cap\ker T_j\). Every replacement
+retains \(v\) and lowers the dimension by one. There are at most
+\(\dim V_0\) records.
+
+To estimate probabilities, prescribe the positions of the records
+in advance. At those positions intersect with the target kernel
+after revealing the corresponding bit, regardless of whether the
+record is correct. At other positions leave \(V\) unchanged.
+Consequently, at fixed energy each use of Lemma~\ref{lem:anti} on a
+segment without records involves a subspace known at the start of
+the segment. We will take a union over the prescriptions only after
+computing the conditional bounds.
+
+We next describe how to include all energies in that union. For a
+prescribed list, restrict the original polynomial rows to the
+coordinates of \(V_0\). At any test let \(D\) be the matrix of
+previously recorded rows, so that the current subspace in these
+coordinates is \(\ker D\). For a row \(L\) equal to \(U_j\) or \(T_j\),
+\begin{equation}\label{eq:test}
+ L|_{\ker D}=0
+ \quad\Longleftrightarrow\quad
+ \rank\begin{pmatrix}D\\L\end{pmatrix}=\rank D.
+\end{equation}
+For a fixed energy and a fixed prescription, these tests determine
+all zero restrictions used in the estimates below.
+
+\begin{lemma}\label{lem:roots}
+Fix a prescription and a real \(E_*\) transcendental over
+\(\mathbb Q(\lambda)\), which is a countable field. The outcomes of all tests \eqref{eq:test}
+at an arbitrary real energy can be reproduced, with at most one
+whole line omitted, by one of at most \(\ct_d R^{2d}\) rules.
+Each rule uses \(E_*\) before the omitted line and an energy known
+at the end of that line thereafter. The rule with no omission
+uses \(E_*\) throughout.
+\end{lemma}
+
+\begin{proof}
+At the end of each line consider the matrices on both sides of
+\eqref{eq:test} needed on that line. There are \(O(R)\) matrices,
+all known by then as polynomial matrices. For each of positive
+rank at \(E_*\), choose in a fixed order a minor of that rank
+nonzero at \(E_*\). Every larger minor vanishes identically, by
+transcendence. This also deals with rank zero. The chosen minors
+have degrees at most \(2R\dim V_0\le\ct_d R^d\). Thus the line
+provides a list of at most \(\ct_d R^{d+1}\) distinct real roots,
+which we order increasingly. The list is measurable since there
+are only finitely many bit histories.
+
+If an energy occurs on none of the lists, all ranks agree with
+those at \(E_*\). Otherwise take the first line whose list contains
+the energy. Before that line all ranks agree, and at its end the
+energy is specified by its index on the list. Recompute the
+constraints from \emph{all} prescribed earlier rows, including those
+on the omitted line, at that energy. The subsequent tests now use
+the required energy exactly. There are at most \(\ct_d R^{d-1}\)
+choices of line. Prescribing the line and the root index, with
+\(E_*\) substituted for a missing index, gives the asserted rules.
+\end{proof}
+
+In applying Lemma~\ref{lem:roots} we never condition on a line being
+the first one to supply a root. Fix the line and index before the
+experiment. If \(X\) and \(Y\) are the nonnegative products of
+the factors used before and after that line, and \(\mathcal F_*\)
+is the information through its end, then
+\[
+ \E[XY]=\E[X\,\E(Y\mid\mathcal F_*)].
+\]
+Any conditional bound for the remaining lines uniform in the energy
+and past constraints applies to the inner expectation. The preceding
+lines can be estimated at the deterministic \(E_*\). The omitted
+line contains at most \(2R-1\) sites. It costs at most
+\(\log(2R+1)\) in the next sum and at most \(2R\) in the edge count.
+
+\subsection{Counting occupied lines and changes of support}
+
+For a solution on \(Q_R\) write
+\[
+ b_R=|B_R\cap S(u)|,\qquad
+ n_\ell=|\ell\cap S(u)|
+\]
+for the lines \(\ell\) in \(Q_{R-1}\). The quantity \(b_R\) counts
+sites in two layers, whereas \(b_{Q_R}(S(u))\) counts edges.
+
+\begin{lemma}\label{lem:linecount}
+Fix \(D_0>0\) and the set \(F\) of at most two possible sources.
+Except on an event of probability at most \(\ct_{d,D_0}R^{-D_0}\),
+simultaneously for all real \(E\), all inputs and all signed
+permutations of the axes,
+\begin{align}
+ \sum_\ell\log(1+n_\ell)&\le \ct_{d,D_0}(b_R+k)\log R,
+       \label{eq:lines}\\
+ b_{Q_R}(S(u))&\le \ct_{d,D_0}R^{d-1/2}\log R.
+       \label{eq:edges}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We apply the two tests described at the start of the section.
+\paragraph{One test per line.}
+Enumerate the possible values \(b\) of \(b_R\) without conditioning
+on them. Allow at most \(b\)
+specified coordinates on \(I_R\) to be nonzero, together with all
+\(k\) source coordinates. Test only the last target on each line.
+In addition to the initial coordinates, prescribe at most \(b+k\)
+record positions and at most \(b\) lines on which the last target
+has nonzero value. The latter bound uses the distinct final sites
+in \(B_R\). We call the other lines ordinary, excluding also the
+line omitted by a prescribed energy rule.
+
+At the start of an ordinary line \(\ell\), let \(m_\ell\) be the
+number of nonzero rows \(U_j|_V\). The subspace stays fixed
+throughout that line. By \eqref{eq:anti} the factor
+\[
+ X_\ell=(1+m_\ell)^{1/2}\ind_{\{T_{\mathrm{end}(\ell)}|_V=0\}}
+\]
+has conditional expectation at most one, where \(T_{\mathrm{end}(\ell)}\)
+denotes the last target of the line. Iterating from the last
+line and using Lemma~\ref{lem:roots} at a possible change of energy
+gives \(\E\prod_{\ell\ \mathrm{ordinary}}X_\ell\le1\).
+For the prescriptions belonging to an actual input and energy,
+each indicator equals one and \(n_\ell\le m_\ell\). Indeed these
+facts hold at the actual energy, and the zero tests at the energy
+used by the rule have the same outcomes. Hence
+\[
+ \sum_\ell\log(1+n_\ell)
+ \le 2\log\prod_{\ell\ \mathrm{ordinary}} X_\ell
+      +(2b+k+1)\log(2R+1).
+\]
+When \(b+k=0\) the input is zero. Otherwise the number of choices
+at a given \(b\), including the energy rules, is bounded by
+\[
+ \ct_d R^{2d}(1+|Q_R|)^{3b+k}\le R^{\ct_0(b+k)}
+\]
+with \(\ct_0\) depending only on \(d\). By Markov's inequality the
+probability that one of these products exceeds
+\(R^{(\ct_0+D_0+2)(b+k)}\) is at most \(R^{-(D_0+2)(b+k)}\).
+The sum over \(b\) proves \eqref{eq:lines}.
+
+\paragraph{All targets on a line.}
+Start afresh with the entire input space and test every \(T_j\).
+A prescribed list of at most \(\ct_d R^{d-1}\) records cuts the
+lines into at most \(\ct_d R^{d-1}\) segments after the recorded
+positions themselves are removed. Omit the whole exceptional line
+if required by the energy rule. On a remaining segment the subspace
+is constant. Given the information \(\mathcal F\) at its start,
+enumerate the positions with \(U_j|_V\ne0\) in order as
+\(1,\ldots,m\). Their locations are already known. Let \(Z\)
+count those at which \(T_j|_V=0\).
+
+For \(0=i_0<i_1<\cdots<i_t\le m\), apply \eqref{eq:anti} from just
+after each preceding position up to the next one, beginning at the
+start of the segment. The \(h\)-th interval contains
+\(i_h-i_{h-1}\) nonzero rows. The conditional probability of a
+zero at all \(t\) chosen positions is at most
+\(\prod_{h=1}^t(i_h-i_{h-1})^{-1/2}\). Summing over positive gaps
+and dropping the constraint on their sum yields
+\[
+ \E\left[\binom Zt\,\middle|\,\mathcal F\right]
+    \le\left(\sum_{j=1}^{2R+1}j^{-1/2}\right)^t
+    \le(4\sqrt R)^t .
+\]
+For \(\eta=(8\sqrt R)^{-1}\) the conditional expectation of
+\((1+\eta)^Z\) is at most \(\sum_{t\ge0}2^{-t}=2\).
+Thus for each prescribed list and rule,
+\(\E(1+\eta)^{\sum Z}\le 2^{\ct_d R^{d-1}}\). This iteration
+also permits recorded positions between segments, since their
+bits have been revealed at the start of the next segment.
+
+The lists and rules number at most
+\(\ct_d R^{2d}(1+|Q_R|)^{\ct_d R^{d-1}}\).
+Since \(\log(1+\eta)\ge1/(16\sqrt R)\), the probability that
+some prescription has \(\sum Z>A R^{d-1/2}\log R\) is at most
+\[
+  \exp\big((\ct_d-A/16)R^{d-1}\log R\big).
+\]
+Choosing \(A\) sufficiently large in terms of \(d,D_0\) makes
+this at most \(R^{-D_0}\). For the true record, a site with
+\(u(s_j)\ne0\) and \(u(s_j+e_1)=0\) contributes to \(Z\), is
+recorded, or is on the omitted line. The latter two possibilities
+cost \(O_d(R^{d-1}+R)\) sites. Starting sites outside \(Q_{R-1}\)
+cost another \(O_d(R^{d-1})\). As \(d\ge2\), all these terms
+are absorbed in \eqref{eq:edges}. Reflecting and permuting the
+coordinates covers every orientation, with at most \(2^d d!\)
+choices for both estimates.
+\end{proof}
+
+\subsection{Growth across two layers}
+
+\begin{lemma}\label{lem:compact}
+For any configuration and real \(E\), if \(u\ne0\) is finitely
+supported, then \(|S((H_\omega-E)u)|\ge2d\).
+\end{lemma}
+
+\begin{proof}
+For each oriented coordinate step \(e\) choose \(x\in S(u)\)
+maximizing \(x\cdot e\). The only neighbor of \(x+e\) in \(S(u)\)
+is \(x\), so the image takes value \(-u(x)\) there. The \(2d\)
+sites so obtained are distinct, since each lies beyond exactly
+one face of the smallest coordinate box containing \(S(u)\).
+\end{proof}
+
+Let \(N_j=|S(u)\cap Q_j|\). Suppose \eqref{eq:lines} holds in all
+the stated directions and \(n=N_{R-1}\ge R/8\).
+We claim that for sufficiently large \(R\),
+\begin{equation}\label{eq:growth}
+ N_R-N_{R-2}=b_R\ge c_{d,D_0} n^{1-1/d}.
+\end{equation}
+Use the \(d\) independent directions \(e_1+e_2,e_1-e_2\) and
+\(e_1+e_j\) for \(3\le j\le d\). In each direction call a line
+short if \(n_\ell<R^{1/(2d)}\). If the short lines in some
+direction contain at least \(n/(2d)\) occupied sites, each occupied
+line contributes at least \(\log 2\) to \eqref{eq:lines}, whence
+\[
+ \frac n{2d}
+ \le \frac{R^{1/(2d)}}{\log 2}\sum_\ell\log(1+n_\ell)
+ \le \ct_{d,D_0}(b_R+k)n^{1/d}.
+\]
+Here \(R^{1/(2d)}\log R\le \ct_d n^{1/d}\) since \(R\le8n\).
+
+Otherwise at least \(n/2\) sites remain after removing the short
+lines in all \(d\) directions. Every line meeting the remaining set
+contributes at least \((\log R)/(2d)\) in its direction before
+removal. Hence there are at most \(\ct_{d,D_0}(b_R+k)\) such lines
+in each direction. The discrete Loomis--Whitney inequality
+\cite{LW} gives
+\[
+        (n/2)^{d-1}\le\big(\ct_{d,D_0}(b_R+k)\big)^d .
+\]
+Indeed take the indicated directions as a real basis. Deleting
+coordinate \(j\) identifies the lines parallel to the \(j\)-th
+basis vector. If \(X\) is uniform on the remaining set and \(X_{-j}\)
+is this projection, the entropy chain rule gives
+\[
+ \sum_j \mathcal H(X_{-j})
+ \ge\sum_j\sum_{i\ne j}\mathcal H(X_i\mid X_1,\ldots,X_{i-1})
+ =(d-1)\mathcal H(X).
+\]
+Here \(\mathcal H\) is Shannon entropy with natural logarithms.
+The inequality follows from concavity of entropy under mixing
+conditional laws. The entropy on the right is the logarithm of the
+set size, and each projected entropy is bounded by the logarithm
+of its number of values. This proves the required inequality
+without a lattice basis assumption.
+
+In both cases \(b_R+k\ge c_{d,D_0}n^{1-1/d}\). Since \(k\le2\)
+and \(n\ge R/8\), decreasing the constant proves \eqref{eq:growth}.
+With \(a=N_{R-2}\ge1\) and \(c=c_{d,D_0}\) from that estimate,
+\begin{equation}\label{eq:iterate}
+ \begin{aligned}
+ N_R^{1/d}-N_{R-2}^{1/d}
+   &\ge (a+c a^{1-1/d})^{1/d}-a^{1/d}\\
+   &\ge \frac{c a^{1-1/d}}{d(a+c a^{1-1/d})^{1-1/d}}
+    \ge \frac{c}{d(1+c)^{1-1/d}} .
+ \end{aligned}
+\end{equation}
+
+\subsection{Local and global support bounds}
+
+\begin{proposition}\label{prop:local}
+For each cube \(B\) of sufficiently large side \(L\), there is
+an event determined by its bits of probability at least
+\(1-\ct_d L^{-3}\) on which the following conclusions hold
+simultaneously for all real energies. Every local solution with
+at most two sources of arbitrary strengths satisfies
+\begin{equation}\label{eq:edgeB}
+        b_B(S(u))\le\ct_d L^{d-1/2}\log L.
+\end{equation}
+On the same event, if a nonzero source lies in the central half of \(B\), then
+for a constant \(0<c_*\le1\) depending only on \(d\),
+\begin{equation}\label{eq:volumeB}
+                      |S(u)\cap B|\ge c_*|B|.
+\end{equation}
+The estimate \eqref{eq:edgeB} also holds for the union of supports
+of any family of local homogeneous solutions at one energy.
+\end{proposition}
+
+\begin{proof}
+Take \(D_0=2d+6\) in Lemma~\ref{lem:linecount}. For odd \(L\),
+\eqref{eq:edges} gives \eqref{eq:edgeB} after translation and
+a union bound over at most \(\ct_d L^{2d}\) choices of \(F\).
+For even \(L\), remove the last layer in each positive coordinate
+direction to obtain a cube of side \(L-1\). Only sources in its
+interior enter the smaller system. Edges lost in this operation
+number at most \(\ct_d L^{d-1}\).
+
+Let \(i\) be a source in the central half. Since
+\(L/4+L/8\le(L-1)/2\), we have \(Q_j(i)\subset B\) for
+\(j\le L/8\). For every integer
+\(L/32\le j\le L/8\), the double layer
+\(Q_j(i)\setminus Q_{j-2}(i)\) meets \(S(u)\). Otherwise extend
+\(u|_{Q_{j-2}(i)}\) by zero to a function \(w\) on \(\lat\).
+On \(Q_{j-1}(i)\) all entries used by the equation are unchanged,
+and outside this cube no site has a neighbor in \(Q_{j-2}(i)\).
+Consequently
+\[
+              (H_\omega-E)w=\ind_{Q_{j-1}(i)} f
+\]
+with the right hand side extended by zero. It is nonzero at \(i\)
+and has support of size at most two, contrary to
+Lemma~\ref{lem:compact}. This reasoning permits the other source
+to be outside the smaller cube.
+
+For \(L/16\le R\le L/8\), count disjoint double layers of one parity
+inside \(Q_{R-1}(i)\). With counts now centered at \(i\) we obtain
+\[
+ N_{R-1}\ge (R-L/32)/2-2\ge R/8,\qquad N_{R-2}\ge1
+\]
+for large \(L\). For each possible source set, either of its sites
+can be used as center, and each smaller cube uses the sources in
+its own interior. The total failure probability for the required
+line estimates is at most
+\(\ct_d L^{2d+1}(L/16)^{-D_0}\le\ct_d L^{-5}\).
+Applying \eqref{eq:iterate} on one parity for at least \(L/40\)
+radii gives \(N_{\lfloor L/8\rfloor}^{1/d}\ge c_d L\), proving
+\eqref{eq:volumeB}.
+
+Finally, for a union of supports choose one witness for each
+occupied site of \(B\). A linear combination of these finitely
+many solutions, with coefficients outside a finite union of proper
+hyperplanes, realizes the union on \(B\). This gives the asserted
+edge estimate also for the union.
+\end{proof}
+
+\begin{proposition}\label{prop:global}
+On one event of probability one, for every \(E\in\R\) and every
+nonzero pointwise solution of \((H_\omega-E)u=0\) on \(\lat\),
+\begin{equation}\label{eq:global}
+ \liminf_{R\to\infty}\frac{|S(u)\cap Q_R|}{|Q_R|}\ge c_d>0,\qquad
+ \lim_{R\to\infty}\frac{b_{Q_R}(S(u))}{|Q_R|}=0.
+\end{equation}
+Both conclusions hold for the union of supports of any family
+of solutions at a common energy containing a nonzero solution.
+There is no growth restriction.
+\end{proposition}
+
+\begin{proof}
+For \(F=\varnothing\) the exceptional probabilities in
+Lemma~\ref{lem:linecount} with \(D_0=2d+6\) are summable.
+Borel--Cantelli yields \eqref{eq:lines} and \eqref{eq:edges}
+eventually at all energies on the same event. For a fixed nonzero
+solution take a site where it does not vanish. Every double layer
+with that site in the smaller cube meets the support, since otherwise
+truncation as above produces a nonzero finitely supported homogeneous
+solution. Thus \(N_{R-1}\ge R/8\) eventually. Summing
+\eqref{eq:iterate} over each parity gives
+\(\liminf N_R^{1/d}/R\ge c_d\). The starting radius may depend on
+the solution. Dividing \eqref{eq:edges} by \(|Q_R|\) gives an
+upper bound \(\ct_d R^{-1/2}\log R\) for the second ratio.
+For a union use a single nonzero solution for the lower bound
+and the finite linear combination on each \(Q_R\) for the edge
+bound, as in Proposition~\ref{prop:local}.
+\end{proof}
+
+\section{Averaging over the fillings of a cube}\label{sec:count}
+
+\subsection{The common measure and the spatial scales}
+
+Fix \(U=Q_N(a)\) and an arbitrary exterior configuration \(\xi\).
+For fillings \(s\in\{0,1\}^U\) choose the measure in
+\eqref{eq:commonreference} to be
+\begin{equation}\label{eq:sigma}
+               \sigma_\xi=2^{-|U|}\sum_s M_{s,\xi}.
+\end{equation}
+It is singular, has mass at most one and is determined before a
+filling is sampled. If it vanishes, assertions for
+\(\sigma_\xi\)-almost every energy are vacuous. Otherwise fix \(E\)
+outside the common null set for the finite family in
+Section~\ref{sec:kernels}. Until the end of this section, probabilities
+are over a uniform filling and the auxiliary choices of blocks and
+sites specified below. In particular, the filling probabilities
+are \(2^{-|U|}\), even when \(m_s(E)\) varies with \(s\).
+
+We shall bound the mean fraction of sites in \(A\cap U\), with \(A\)
+and \(P\) as in \eqref{eq:marks}. Reversal of one bit preserves
+the uniform law, so for each deterministic \(V\subset U\),
+\begin{equation}\label{eq:exchange}
+ \E|P\cap V|=\sum_{i\in V}\PP(K^i_{ii}>0)=\E|A\cap V|.
+\end{equation}
+Marks have the advantage that each of them supplies the response
+\eqref{eq:unit} in the same base configuration.
+
+\paragraph{Scale hierarchy guide.}
+For \(N\) sufficiently large in terms of \(d\), define
+\[
+ \begin{aligned}
+ n_0&=\left\lfloor\frac{\log_2 N}{8d}\right\rfloor,&
+ n_{j+1}&=\left\lfloor\frac{n_j}{4d}\right\rfloor,\\
+ L_j&=2^{n_j},&
+ J&=\left\lfloor\frac{\log\log N}{2\log(8d)}\right\rfloor .
+ \end{aligned}
+\]
+Since \((8d)^J\le\sqrt{\log N}\) and
+\(\lfloor m/(4d)\rfloor\ge m/(8d)\) for \(m\ge8d\),
+induction gives \(n_j\ge n_0(8d)^{-j}\ge c_d\sqrt{\log N}\)
+for \(0\le j\le J\). At any level \(j<J\) the parent side
+\(L=L_j\) and child side \(h=L_{j+1}\) thus satisfy
+\begin{equation}\label{eq:scales}
+ h\ge\exp(c_d\sqrt{\log N}),\qquad h^d\le L^{1/4},\qquad
+ L^{2d}\le N^{1/4},\qquad 4h\mid L .
+\end{equation}
+The bounds on \(h^d\) and \(L^{2d}\) control the fractions of
+children meeting a change of support and of parents failing a test
+after a single change of a bit, respectively. The divisibility ensures that the central half
+of a parent is a union of children.
+
+Tile from a corner of \(U\) by full cubes of side \(L_0\), with
+union \(U_*\). At most \(d\) strips of width less than \(L_0\)
+are omitted, so \(|U\setminus U_*|/|U|\le dL_0/(2N+1)\).
+Each cube at level \(j\) is partitioned exactly into its children.
+For any block \(B\) write \(p_B=|P\cap B|/|B|\). Choose \(B\)
+uniformly at level \(j\), independently of the filling, and let
+\[
+ t=\E p_B=\E\frac{|P\cap U_*|}{|U_*|},\qquad
+ F_j=\E p_B^2 .
+\]
+The mean \(t\) is the same at every level. For \(j<J\) let
+\(\av_C\) be the arithmetic mean over the children of \(B\), and set
+\begin{equation}\label{eq:variation}
+ p=p_B,\qquad e=\av_C(p_C-p)^2,\qquad
+ \Delta_j=\E e=F_{j+1}-F_j .
+\end{equation}
+Indeed \(\av_C p_C=p\) and a uniform child of a uniform parent is
+uniform at the next level. Thus \(t^2\le F_j\le t\).
+The essential point will be to bound \(\Delta_j\) below by a
+positive multiple of \(F_j\) at \emph{every} level when \(t\) is
+not already small.
+
+\subsection{Regular blocks and changes at two sites}
+
+For the chosen level call a pair of filling and block regular if
+the following two conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The active indicator is constant on \(B\) for the base
+filling and separately for each filling obtained by reversing
+one bit in \(B\).
+\item The conclusions of Proposition~\ref{prop:local} hold on
+\(B\) in the base filling.
+\end{enumerate}
+Write \(\mathcal R\) for this event. Positive semidefiniteness
+identifies \(A\) with the union of the supports of the columns of
+\(K\). They solve \eqref{eq:equation}, also when the kernel is zero.
+By \eqref{eq:edgeB} on \(U\) and the bound \(b_U(A)\le d|U|\)
+on failure,
+\[
+ \E b_U(A)\le\ct_d N^{d-1/2}\log N+\ct_d N^{d-3}.
+\]
+Every block where the indicator varies contains a changing edge.
+There are \(|U_*|/L^d\) blocks. For each fixed block and each
+specified site in it, the changed filling has the original law.
+Averaging over the blocks and taking the union over sites gives
+\begin{equation}\label{eq:regular}
+ \begin{aligned}
+ \PP(\mathcal R^c)
+ &\le (1+L^d)\frac{L^d}{|U_*|}\E b_U(A)+\ct_d L^{-3}\\
+ &\le\ct_d\big(N^{-1/4}\log N+L^{-3}\big).
+ \end{aligned}
+\end{equation}
+If \(i\in P\cap B\) on \(\mathcal R\), then \(K_{ii}=0<K^i_{ii}\).
+Regularity gives \(K_{xx}=0<K^i_{xx}\) for \emph{every} \(x\in B\),
+so \(v_i\) is nowhere zero on \(B\) by \eqref{eq:drop}.
+
+For a support or zero set \(S\subset B\) of a solution covered by
+\eqref{eq:edgeB}, call a child mixed if it meets both \(S\) and its
+complement in \(B\). On \(\mathcal R\), the fraction of mixed
+children is bounded by
+\begin{equation}\label{eq:mixed}
+ \frac{h^d b_B(S)}{L^d}\le
+ \beta_L,\qquad \beta_L=\ct_d h^d L^{-1/2}\log L
+                       \le\ct_d L^{-1/4}\log L .
+\end{equation}
+Fix the constant large enough for \eqref{eq:edgeB}. On each unmixed
+child \(C\) we have
+\[
+   \big|\,|P\cap S\cap C|-p|S\cap C|\,\big|\le |C||p_C-p|.
+\]
+On a mixed child the left side is at most \(|C|\). Consequently
+\begin{equation}\label{eq:sample}
+ \left|\frac{|P\cap S|}{|B|}-p\frac{|S|}{|B|}\right|
+ \le\av_C |p_C-p|+\beta_L\le\sqrt e+\beta_L.
+\end{equation}
+This holds for solutions selected from the full configuration.
+By \eqref{eq:scales}, \eqref{eq:regular} and \eqref{eq:mixed},
+for every fixed \(A_0>0\),
+\begin{equation}\label{eq:errors}
+ (\log N)^{A_0}\big(\PP(\mathcal R^c)+h^{-d}+\beta_L\big)
+       \longrightarrow0
+\end{equation}
+uniformly in \(j<J\) and in the exteriors and energies under consideration. Indeed \(L,h\ge\exp(c_d\sqrt{\log N})\)
+and \(\log L\le\log N\).
+
+We may assume \(t\ge1/\log N\). Fix the constants
+\begin{equation}\label{eq:parameters}
+ \nu_0=2^{-d},\qquad b_*=\nu_0 c_*/64,\qquad
+ \alpha=\min\{1/16,\sqrt{\nu_0}/4,c_*/4\},\qquad
+ \delta=\sqrt{b_*}\,t/8 .
+\end{equation}
+The number \(\nu_0\) is the fraction of children in the central
+half. For distinct marked \(i,r\in B\), say that the pair is
+admissible if
+\begin{equation}\label{eq:admissible}
+      p^{ir}\ge\delta,\qquad e^{ir}\le\alpha^2(p^{ir})^2 ,
+\end{equation}
+where all densities and the variance are recomputed in the same
+block after changing both bits.
+
+\begin{lemma}\label{lem:badpair}
+Given the block and filling, sample \(i,r\) independently and
+uniformly in \(B\). Let
+\(\mathcal B_{ir}\) be the event that \(\mathcal R\) holds and
+\(i,r\) are distinct marks forming an inadmissible pair. Averaging also over
+the block and filling, we have
+\begin{equation}\label{eq:badpair}
+              \PP(\mathcal B_{ir})\le\delta^2+\alpha^{-2}\Delta_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the event in question both single changes make every site of
+\(B\) active. In particular \(K^r_{ii}>0\) and \(K^i_{rr}>0\),
+so \(i,r\in P^{ir}\). For fixed distinct \(i,r\), change variables
+by reversing both bits and then drop the regularity condition on
+the original filling. In the new filling both sites are marked
+and either \(p<\delta\) or \(e>\alpha^2p^2\). On averaging over
+the two sites we get
+\[
+ \PP(\mathcal B_{ir})\le
+ \E\big[p^2\ind_{\{p<\delta\}}\big]
+  +\E\big[p^2\ind_{\{e>\alpha^2p^2\}}\big]
+ \le\delta^2+\alpha^{-2}\E e .
+\]
+The last expectation is given by \eqref{eq:variation}.
+\end{proof}
+
+\begin{remark}\label{rem:square}
+The regularity condition in Lemma~\ref{lem:badpair} matters.
+For the Dirichlet restriction to a \(3\times3\) square take
+\(d=2,\lambda=1,E=6\), with ones only at the two upper corners.
+Use the spectral projection at \(6\) for \(K\) and let \(i,r\)
+be the lower left and lower right corners. After changing \(i\)
+the kernel of \(H^i-6I\) is spanned by
+\[
+          \begin{pmatrix}0&1&-2\\-1&0&1\\2&-1&0\end{pmatrix}.
+\]
+Indeed for entries \((a,b,c),(d',e,f),(g,h',z)\) in the successive
+rows the corners give
+\(a=-b-d'\), \(c=-b-f\), \(g=-d'-h'\), \(2z=-f-h'\).
+The top and left middle equations give \(e=d'+f=b+h'\), and
+the center gives \(4e=0\). Hence \(f=-d'\), \(h'=-b\).
+The right middle equation yields \(z=b+d'=2z\), forcing
+\(d'=-b\). The resulting array is \(b\) times the displayed
+one and satisfies the remaining equation. Changing \(r\) instead
+gives its reflection. Thus both \(i,r\) are originally marked,
+yet neither is marked after the double change.
+\end{remark}
+
+\subsection{The number of distinct ratios}
+
+Let \(H_0=\lceil32/\delta^2\rceil\). In view of
+\eqref{eq:parameters} and \(t\ge1/\log N\) we have
+\(H_0\le\ct_d(\log N)^2\).
+
+\begin{lemma}\label{lem:classes}
+On \(\mathcal R\), fix distinct \(r,r'\in P\cap B\). As \(i\)
+ranges over the remaining marks in \(B\) for which both \((i,r)\)
+and \((i,r')\) are admissible, the ratio \(v_r(i)/v_{r'}(i)\)
+takes fewer than \(H_0\) distinct values.
+\end{lemma}
+
+\begin{proof}
+Assume there is a set \(\mathcal I\) of \(H_0\) such sites with
+distinct ratios. We first select a single child on which enough
+of the changed fillings have many marks. For \(a\in\{r,r'\}\)
+and \(i\in\mathcal I\), the proportion of children on which
+\(p_C^{ia}<\delta/2\) is at most
+\[
+ \frac{4\av_C(p_C^{ia}-p^{ia})^2}{(p^{ia})^2}
+       \le 4\alpha^2
+\]
+by \eqref{eq:admissible}. Thus the mean number of indices failing
+for at least one of the two choices of \(a\) is at most
+\(8\alpha^2 H_0\). Except for a fraction at most \(16\alpha^2\)
+of the children, at least \(H_0/2\) indices pass both tests.
+
+For every distinct \(i,k\in\mathcal I\) and either \(a\), consider
+the equality
+\begin{equation}\label{eq:partition}
+                      \frac{v_i(x)}{v_i(a)}
+                         =\frac{v_k(x)}{v_k(a)}.
+\end{equation}
+The difference solves the equation in \(B^\circ\) with at most two
+sources, by \eqref{eq:unit}. Only the sources in \(B^\circ\)
+enter that equation, even if \(i\) or \(k\) belongs to \(\partial B\).
+The truth value of \eqref{eq:partition} is therefore constant
+throughout each child except a fraction at most \(\beta_L\),
+by \eqref{eq:mixed}. The total proportion to exclude is bounded by
+\[
+ 16\alpha^2+2H_0^2\beta_L
+       \le 1/16+\ct_d(\log N)^4\beta_L<1
+\]
+by \eqref{eq:errors}. Choose a surviving child \(C\) and keep a
+set \(\mathcal I'\) of at least \(H_0/2\) indices passing both
+density tests there.
+
+For each \(a\) partition \(\mathcal I'\) by \eqref{eq:partition}
+at one point of \(C\). The partition is independent of that point.
+For a representative \(i\) of each class consider
+\[
+                   (P^{ia}\cap C)\setminus(\mathcal I\cup\{r,r'\}).
+\]
+The fraction of \(C\) in each of these sets is at least
+\[
+ \delta/2-(H_0+2)h^{-d}\ge\delta/3 ,
+\]
+since \((H_0+2)h^{-d}/\delta\le\ct_d(\log N)^3 h^{-d}\to0\).
+Two different classes have disjoint sets. A common site \(j\)
+for representatives \(i,k\) would satisfy the hypotheses of
+Lemma~\ref{lem:three} with \(a\) in place of \(r\), because
+the three responses are nowhere zero on \(B\). This would give
+\eqref{eq:partition} at \(j\).
+
+There are at most \(3/\delta\) classes for each \(a\), hence at most
+\(9/\delta^2<H_0/2\) classes in the common refinement. Two of our
+indices \(i,k\) belong to the same class for both choices of \(a\).
+Dividing the two equalities at a common \(x\in C\) gives
+\[
+                 \frac{v_i(r)}{v_i(r')}=\frac{v_k(r)}{v_k(r')}.
+\]
+By \eqref{eq:sym} this contradicts the choice of \(\mathcal I\).
+\end{proof}
+
+\subsection{Two counts of a minor}
+
+Given the block and filling, choose a uniform child \(C\) and two
+independent uniform sites \(i,k\) of \(C\). Independently of these choices, sample \(r,r'\) from the
+uniform product law on \(B\times B\). Thus \(i,k\) each
+have the uniform marginal on \(B\), though they share a child.
+Let \(\mathcal D\) be the event that all four sites are distinct
+marks and
+\begin{equation}\label{eq:minor}
+                  v_r(i)v_{r'}(k)-v_r(k)v_{r'}(i)\ne0 .
+\end{equation}
+We use the restrictions
+\[
+ \mathcal G=\mathcal R\cap\{p\ge t/2,\ e\le\alpha^2p^2\},\qquad
+ \mathcal T=\{p/2\le p_C\le2p\}.
+\]
+Define
+\begin{equation}\label{eq:weight}
+ Z_j=\E\left[\frac{\ind_{\mathcal G}\ind_{\mathcal T}
+                         \ind_{\mathcal D}}{p^2}\right],
+\end{equation}
+with the integrand set to zero off \(\mathcal G\). The restriction
+on the child density will allow us to remove the weight before
+changing any bits.
+
+\begin{lemma}\label{lem:lower}
+For every \(j<J\),
+\begin{equation}\label{eq:lower}
+ Z_j\ge b_*\big(F_j-t^2/4-\alpha^{-2}\Delta_j-\PP(\mathcal R^c)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the block and filling in \(\mathcal G\). The fraction of
+children contained in the central half and satisfying \(\mathcal T\)
+is at least
+\[
+        \nu_0-4e/p^2\ge\nu_0-4\alpha^2\ge\nu_0/2 .
+\]
+On any such child, the conditional probability of distinct marks
+\(i,k\) is \(p_C^2-p_C h^{-d}\ge p^2/4-h^{-d}\ge p^2/8\).
+The conditional probability of another mark \(r\) distinct from
+these two is at least \(p-2L^{-d}\ge p/2\). Here and below
+\eqref{eq:errors} applies since \(p\ge1/(2\log N)\).
+
+For these three sites, let
+\[
+ u=v_k(r)v_i-v_i(r)v_k,\qquad
+ (H_\omega-E)u=v_k(r)\delta_i-v_i(r)\delta_k .
+\]
+Both coefficients are nonzero on \(\mathcal R\). The sources lie
+in the central half, at distance at most \(h\le L^{1/(4d)}\)
+in maximum norm. By \eqref{eq:volumeB} and \eqref{eq:sample},
+the conditional probability that \(r'\) is distinct from the
+first three sites and belongs to \(P\cap S(u)\) is at least
+\[
+        c_*p-\sqrt e-\beta_L-3L^{-d}\ge c_*p/2 .
+\]
+For these choices of \(r'\), the determinant in \eqref{eq:minor}
+equals \(-u(r')\) by \eqref{eq:sym}.
+Accordingly
+\[
+ \PP(\mathcal T\cap\mathcal D\mid B,s)
+ \ge\frac{\nu_0}{2}\frac{p^2}{8}\frac p2\frac{c_*p}2=b_*p^4.
+\]
+After division by \(p^2\) and averaging this yields
+\(Z_j\ge b_*\E[\ind_{\mathcal G}p^2]\). To remove the restrictions
+use \(p^2\le1\), \(p^2<t^2/4\) on \(\{p<t/2\}\), and
+\(p^2<\alpha^{-2} e\) on \(\{e>\alpha^2p^2\}\).
+Equation~\eqref{eq:variation} proves \eqref{eq:lower}.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+For every \(j<J\),
+\begin{equation}\label{eq:upper}
+              Z_j\le8(\delta^2+\alpha^{-2}\Delta_j)
+                             +4H_0\beta_L/t^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider first \(\mathcal B_{ir}\) from Lemma~\ref{lem:badpair}.
+Given \(s,B,i,r\), the child \(C=C(i)\) containing \(i\) is
+determined. The remaining sites \(k,r'\) are independently uniform
+on \(C(i)\) and \(B\), respectively. The upper bound \(p_C\le2p\)
+on \(\mathcal T\) therefore gives
+\[
+ \E\left[
+  \frac{\ind_{\mathcal G}\ind_{\mathcal T}\ind_{\mathcal D}
+              \ind_{\mathcal B_{ir}}}{p^2}\right]
+ \le\E\left[\ind_{\mathcal G}\ind_{\mathcal T}
+          \ind_{\mathcal B_{ir}}\frac{p_Cp}{p^2}\right]
+ \le 2\PP(\mathcal B_{ir}).
+\]
+The same zero convention as in \eqref{eq:weight} applies.
+By symmetry in \(i,k\) and in \(r,r'\) and by \eqref{eq:badpair},
+the four possible inadmissible pairs together contribute at most
+\(8(\delta^2+\alpha^{-2}\Delta_j)\).
+
+For the remaining contribution fix \(s,B,r,r'\) first, with
+\(\mathcal G\) holding and \(r,r'\) distinct marks.
+Lemma~\ref{lem:classes} gives a list of fewer than \(H_0\) ratios
+before the random choice of \(C\). For each value \(a\) on this
+list, the ratio equals \(a\) precisely on the zero set in \(B\)
+of \(v_r-a v_{r'}\).
+If \eqref{eq:minor} holds for admissible pairs, the two ratios
+at \(i,k\) differ, so \(C\) is mixed for at least one of the listed
+zero sets. By \eqref{eq:mixed} its probability is at most
+\(H_0\beta_L\). The weight on \(\mathcal G\) is at most \(4/t^2\).
+This proves \eqref{eq:upper}.
+\end{proof}
+
+\subsection{Iteration of the second moment}
+
+\begin{proposition}\label{prop:average}
+There are constants \(\gamma_d>0\), \(\ct_d<\infty\) and \(N_d\)
+such that for all \(N\ge N_d\), every center and every exterior
+\(\xi\), for \(\sigma_\xi\)-almost every \(E\),
+\begin{equation}\label{eq:average}
+  2^{-|U|}\sum_s\frac{|A(s,E)\cap U|}{|U|}
+                \le\ct_d(\log N)^{-\gamma_d}.
+\end{equation}
+Here the active sets use the densities against \eqref{eq:sigma}.
+\end{proposition}
+
+\begin{proof}
+When \(t\ge1/\log N\), Lemmas~\ref{lem:lower} and~\ref{lem:upper}
+and \(8\delta^2=b_*t^2/8\) give
+\[
+ \begin{aligned}
+ (8+b_*)\alpha^{-2}\Delta_j
+ &\ge b_*(F_j-t^2/4)-8\delta^2
+        -b_*\PP(\mathcal R^c)-4H_0\beta_L/t^2\\
+ &\ge \tfrac58 b_* F_j-b_*\PP(\mathcal R^c)-4H_0\beta_L/t^2 .
+ \end{aligned}
+\]
+Since \(F_j\ge t^2\), the last two errors divided by \(F_j\)
+are bounded by
+\[
+   \ct_d\big((\log N)^2\PP(\mathcal R^c)+(\log N)^6\beta_L\big)
+          \le b_*/8
+\]
+for all sufficiently large \(N\), uniformly by \eqref{eq:errors}.
+Consequently
+\[
+ F_{j+1}\ge(1+\kappa_d)F_j,\qquad
+ \kappa_d=\frac{b_*\alpha^2}{2(8+b_*)}>0 .
+\]
+Using both endpoints of the iteration we get
+\[
+ t\ge F_J\ge (1+\kappa_d)^J t^2,\qquad
+ t\le (1+\kappa_d)(\log N)^{-\gamma_d},\qquad
+ \gamma_d=\frac{\log(1+\kappa_d)}{2\log(8d)} .
+\]
+As \(0<\gamma_d<1\), the last bound holds also if \(t<1/\log N\).
+Finally \eqref{eq:exchange} gives
+\[
+ \E\frac{|A\cap U|}{|U|}\le t+\frac{dL_0}{2N+1}
+ \le t+\ct_d N^{-1+1/(8d)} ,
+\]
+which proves \eqref{eq:average}.
+\end{proof}
+
+\section{Multiplicity on the singular subspace}\label{sec:singular}
+
+\subsection{The mass on a common complement}
+
+Return to the product law on the whole lattice and write
+\[
+ \dd\M(\omega,E)=\dd\PP(\omega)\,\dd M_\omega(E),\qquad
+ A(\omega,E)=\{x:W^\omega_{xx}(E)>0\}.
+\]
+The measure \(\M\) has mass at most one. For each configuration
+use the Gram vectors of \(W^\omega\) where its finite principal
+matrices are positive semidefinite and \eqref{eq:trace} holds.
+This measurable set has full \(M_\omega\)-measure for every
+\(\omega\). On the corresponding fiber define
+\begin{equation}\label{eq:defect}
+ T=\sum_xw_x\phi_x\phi_x^*,\qquad q=1-\|T\|,\qquad
+                 \dd\M_q=q\,\dd\M ,
+\end{equation}
+where \(\phi_x\phi_x^*v=\phi_x\langle\phi_x,v\rangle\).
+Extend \(q\) by zero elsewhere.
+By \eqref{eq:trace} the series converges in trace norm to a positive
+operator of trace one. For the Hilbert--Schmidt operator
+\(L\delta_x=\sqrt{w_x}\phi_x\), the operators \(T=LL^*\) and
+\(L^*L=(\sqrt{w_xw_y}W^\omega_{xy})_{x,y}\) have the same norm.
+Testing the latter on a countable dense family shows measurability.
+The identity
+\(\langle v,Tv\rangle=\sum_xw_x|\langle\phi_x,v\rangle|^2\)
+gives \(\ker T=0\), since the \(\phi_x\) generate the fiber.
+The norm of this positive compact operator is its largest eigenvalue.
+It exhausts the trace exactly in dimension one. Hence
+\begin{equation}\label{eq:qrank}
+            q>0\quad\Longleftrightarrow\quad\rank W^\omega\ge2
+            \qquad \M\text{-almost everywhere}.
+\end{equation}
+In particular the same test detects infinite rank.
+
+For a finite \(U\) let \(P_U^\perp\) be the orthogonal projection
+onto \(\cyc_U^\perp\). For \(g\in\ell^2(\lat)\) use
+\(\mu^\omega_g(J)=\langle g,\ind_J(H_\omega)g\rangle\).
+Define
+\[
+                 C_U=\sum_x w_x(\mu^\omega_{P_U^\perp\delta_x})_{\sg}.
+\]
+By the common restriction of the operators on \(\cyc_U^\perp\),
+\(C_U\) depends only on the exterior configuration. It is measurable
+in that configuration. Indeed, use one fixed filling and orthogonalize
+the countably many generators of \(\cyc_U\). The projection onto
+\(\cyc_U\) is a strong limit of measurable finite rank projections.
+Subtracting it from the identity gives \(P_U^\perp\). For this
+filling, restriction to \(D_\omega\) selects the singular part of
+each projected measure because each is dominated in measure class
+by \(\nu_\omega\).
+
+\begin{lemma}\label{lem:common}
+For every filling,
+\begin{equation}\label{eq:dom}
+       \ind_{\{\rank W^\omega_U\le1\}}q\,\dd M_\omega
+               \le\dd C_U\le\dd M_\omega .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:cyclic} and \eqref{eq:defect}, \(M_\omega\)-almost
+everywhere,
+\[
+ \begin{aligned}
+ \frac{\dd C_U}{\dd M_\omega}
+  &=\sum_x w_x\|(I-\pi_U)\phi_x\|^2
+    =1-\sum_x w_x\langle\phi_x,\pi_U\phi_x\rangle\\
+  &=1-\Tr(\pi_U T).
+ \end{aligned}
+\]
+The trace lies in \([0,1]\), and when
+\(\rank\pi_U=\rank W^\omega_U\le1\) it is at most \(\|T\|\).
+This proves \eqref{eq:dom}.
+\end{proof}
+
+\subsection{Two directions in a translate of a fixed set}
+
+For distinct sites \(x,y\) let \(B_{xy}=\{\det W^\omega_{\{x,y\}}>0\}\)
+be the event that the two Gram vectors are linearly independent.
+
+\begin{lemma}\label{lem:interface}
+For distinct \(x,y\),
+\begin{equation}\label{eq:pairmass}
+            \M_q(B_{xy})\le\M\{x\notin A,\ y\in A\}.
+\end{equation}
+For every fixed finite \(F\subset\lat\),
+\begin{equation}\label{eq:localrank}
+ \lim_{n\to\infty}\frac{1}{|Q_n|}
+       \sum_{a\in Q_n}\M_q\{\rank W^\omega_{a+F}\ge2\}=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Compare \(\omega\) with \(\omega^x\) using
+\(\sigma=M_\omega+M_{\omega^x}\), and write \(m,m^x\) for their
+densities against \(\sigma\). At energies in \(B_{xy}\) with \(m>0\),
+\[
+ K_{xx}>0,\qquad
+ K^x_{xx}=0,\qquad
+ K^x_{yy}=K_{yy}-\frac{|K_{xy}|^2}{K_{xx}}
+                  =\frac{\det K_{\{x,y\}}}{K_{xx}}>0
+\]
+by Lemma~\ref{lem:compare}. In particular \(m^x>0\), and the
+flipped \(W\) has the same vanishing and positivity at the two
+sites as \(K^x\). By \eqref{eq:dom} for the singleton \(\{x\}\),
+\[
+   q m\le\frac{\dd C_{\{x\}}}{\dd\sigma}\le m^x .
+\]
+Integrating over the indicated energies bounds the original
+\(q\,\dd M_\omega\) mass of \(B_{xy}\) by the
+\(M_{\omega^x}\) mass of \(\{x\notin A(\omega^x,E),\
+y\in A(\omega^x,E)\}\). Integration in \(\omega\) proves
+\eqref{eq:pairmass} by invariance of \(\PP\) under the flip.
+No invariance of \(\M\) is required.
+
+For each pair of distinct points of \(F\) choose a fixed nearest
+neighbor path between them. All paths lie in \(Q_b\) for some
+\(b=b(F)\). A translate by \(a\in Q_n\) having one endpoint outside
+\(A\) and the other in \(A\) contains an edge counted by
+\(b_{Q_{n+b}}(A)\). For each fixed step of the path, different
+translations give different edges. Since rank at least two requires
+an independent pair, \eqref{eq:pairmass} bounds the average in
+\eqref{eq:localrank} by
+\[
+       \ct_F\int\frac{b_{Q_{n+b}}(A)}{|Q_n|}\,\dd\M ,
+\]
+where \(\ct_F\) can be taken to be the sum of the path lengths.
+The set \(A\) is the union of supports of solutions
+\eqref{eq:equation}. The exceptional samples in
+Proposition~\ref{prop:global} have zero \(\M\)-mass, since
+\(M_\omega(\R)\le1\). Thus the integrand tends to zero by
+\eqref{eq:global} and is bounded by \(d|Q_{n+b}|/|Q_n|\).
+Bounded convergence proves \eqref{eq:localrank}. The weights \(w_x\)
+have remained fixed throughout.
+\end{proof}
+
+\subsection{Uniform averaging and the order of the limits}
+
+For \(U=a+Q_N\) let \(a_U=|A(\omega,E)\cap U|/|U|\). We first
+estimate the part on which \(U\) sees at most one direction.
+
+\begin{lemma}\label{lem:transfer}
+For every \(a\in\lat\) and \(N\ge N_d\) as in
+Proposition~\ref{prop:average},
+\begin{equation}\label{eq:transfer}
+ \int a_U\ind_{\{\rank W^\omega_U\le1\}}\,\dd\M_q
+                         \le\ct_d(\log N)^{-\gamma_d}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(\xi\) and take \(\sigma_\xi\) from \eqref{eq:sigma}. By
+Lemma~\ref{lem:common}, \(C_U\le M_{s,\xi}\) for every filling
+and hence \(C_U\le\sigma_\xi\). For nonzero \(\sigma_\xi\),
+let \(c_U=\dd C_U/\dd\sigma_\xi\) and use \(m_s,K^s\) from
+\eqref{eq:commonreference}. Then, simultaneously for all fillings,
+\[
+ 0\le c_U\le\min_s m_s\le 2^{-|U|}\sum_s m_s=1
+                    \quad \sigma_\xi\text{-almost everywhere}.
+\]
+Write \(a_s,q_s,W^s\) for the actual quantities at \((s,\xi)\)
+and \(\widetilde a_s=|\{x\in U:K^s_{xx}>0\}|/|U|\).
+On \(\{m_s>0\}\), \(a_s=\widetilde a_s\), while on
+\(\{m_s=0\}\) both \(m_s\) and \(c_U\) vanish. Taking derivatives
+in \eqref{eq:dom} therefore gives
+\[
+          a_s\ind_{\{\rank W^s_U\le1\}}q_s m_s
+                      \le c_U\widetilde a_s .
+\]
+Only the right hand side has the same weight for all fillings.
+The conditional integral in \eqref{eq:transfer} is bounded by
+\[
+ \begin{aligned}
+ 2^{-|U|}\sum_s\int a_s\ind_{\{\rank W^s_U\le1\}}q_s\,\dd M_{s,\xi}
+ &\le \int\Big(2^{-|U|}\sum_s\widetilde a_s\Big)\,\dd C_U\\
+ &\le \ct_d(\log N)^{-\gamma_d} C_U(\R)
+ \le \ct_d(\log N)^{-\gamma_d},
+ \end{aligned}
+\]
+where the second inequality uses \eqref{eq:average}.
+When \(\sigma_\xi=0\) the conditional integral is zero. Averaging
+over the exterior proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:simple}
+For \(\PP\)-almost every \(\omega\), the kernel \(W^\omega(E)\)
+has rank one for \(M_\omega\)-almost every \(E\).
+\end{proposition}
+
+\begin{proof}
+Fix \(N\ge N_d\). Lemma~\ref{lem:transfer} bounds the contribution
+from rank at most one. Average \eqref{eq:transfer} over \(a\in Q_n\).
+Since \(a_U\le1\), the omitted contribution is bounded by the average
+in \eqref{eq:localrank} of Lemma~\ref{lem:interface} with \(F=Q_N\).
+It tends to zero as \(n\to\infty\), giving
+\[
+ \limsup_{n\to\infty}
+   \int\frac1{|Q_n|}\sum_{a\in Q_n}a_{a+Q_N}\,\dd\M_q
+                      \le\ct_d(\log N)^{-\gamma_d}.
+\]
+The spatial average is the mean over \(z\in Q_N\) of
+\(|A\cap(Q_n+z)|/|Q_n|\). For \(n>N\) its difference from
+\(a_{Q_n}\) is bounded uniformly by
+\[
+  \frac{|Q_{n+N}|-|Q_{n-N}|}{|Q_n|}=O_{d,N}(n^{-1}).
+\]
+By \eqref{eq:trace} there is a nonzero column at \(\M\)-almost
+every pair. Proposition~\ref{prop:global} gives
+\(\liminf_n a_{Q_n}\ge c_d\) there. Fatou's lemma for the
+nonnegative fractions yields
+\[
+ c_d\,\M_q(\Omega\times\R)
+ \le\int\liminf_n a_{Q_n}\,\dd\M_q
+ \le\liminf_n\int a_{Q_n}\,\dd\M_q
+ \le\ct_d(\log N)^{-\gamma_d}.
+\]
+Only now do we let \(N\to\infty\). This proves \(q=0\)
+\(\M\)-almost everywhere, so \eqref{eq:qrank}, \eqref{eq:trace}
+and integration first in energy prove the assertion.
+\end{proof}
+
+\section{The absolutely continuous density}\label{sec:ac}
+
+\subsection{Boundary values and exterior columns}
+
+For \(\Im\zeta>0\) write
+\[
+ G^\omega_{xy}(\zeta)=
+      \langle\delta_x,(H_\omega-\zeta)^{-1}\delta_y\rangle .
+\]
+These entries are symmetric in \(x,y\). We first work with a fixed
+configuration and omit its superscript.
+
+\begin{lemma}\label{lem:analytic}
+For Lebesgue-almost every real \(E\), all entries have finite
+limits \(G_{xy}=G_{xy}(E+\ii0)\), with
+\begin{equation}\label{eq:boundaryG}
+                         \Im G_{xy}=\pi\rho_{xy}(E).
+\end{equation}
+For each polynomial in finitely many entries which is not identically
+zero as a function of \(\zeta\), its boundary value is nonzero
+Lebesgue-almost everywhere.
+\end{lemma}
+
+\begin{proof}
+For \(g\ne0\), \(m_g(\zeta)=\langle g,(H-\zeta)^{-1}g\rangle\)
+has positive imaginary part. Thus
+\((m_g-\ii)/(m_g+\ii)\) is bounded analytic, making \(m_g\) a quotient
+of bounded analytic functions. By polarization the same holds for
+each entry and hence for any of the indicated polynomials.
+
+Here are the boundary facts for such quotients. Map the half-plane
+conformally to the disk by \((\zeta-\ii)/(\zeta+\ii)\). This change
+preserves null sets on compact real intervals and a vertical approach
+becomes nontangential. For a bounded analytic function \(g\) in the
+disk, Parseval's identity on concentric circles gives square summable
+Taylor coefficients. Hence \(g\) is the Poisson integral of the
+\(L^2\) function \(g_0\) with those Fourier coefficients and negative
+coefficients zero. At a Lebesgue point \(w\) of \(g_0\) the integral
+tends nontangentially to \(g_0(w)\). Indeed, at distance \(\eta\)
+from the circle in a fixed cone at \(w\) the kernel at angular
+distance \(s\) from \(w\) is bounded by \(\ct\eta/(\eta^2+s^2)\).
+Integration first on \(|s|\le\eta\) and then on
+\(2^{j-1}\eta<|s|\le2^j\eta\) bounds the error by
+\[
+ \ct\sum_{j\ge0}2^{-j}
+   \frac{1}{|I_j|}\int_{I_j}|g_0(v)-g_0(w)|\,|\dd v| ,
+\]
+where \(I_j\) is the arc about \(w\) of angular radius
+\(\min\{2^j\eta,\pi\}\). The means are bounded at a Lebesgue
+point and tend to zero for each fixed \(j\).
+
+If \(g\) is nonzero as a function, divide out its zero at the origin
+and rescale so that \(g(0)\ne0\) and \(|g|\le1\). The submean
+inequality for \(\log|g|\) gives
+\[
+ \frac{1}{2\pi}\int_0^{2\pi}-\log|g(r e^{\ii s})|\,\dd s
+                     \le-\log|g(0)|\qquad (0<r<1).
+\]
+Fatou's lemma rules out boundary zeros on a set of positive length.
+Applying this to denominators and to nontrivial numerators gives the
+claims for quotients.
+
+Finally the imaginary part of the entry at \(E+\ii\eta\) is
+\(P_\eta\mu_{xy}(E)\), since \(\mu_{xy}\) is real. At a differentiation
+point relative to length use the interval calculation in the proof
+of Lemma~\ref{lem:compare} with length restricted to \([E-1,E+1]\).
+Its Poisson integral tends to \(\pi\), and radii larger than the
+fixed cutoff contribute \(O(\eta)\) to the difference estimate.
+This gives \eqref{eq:boundaryG}.
+\end{proof}
+
+For every pair of sites the expansion
+\begin{equation}\label{eq:infinity}
+ G_{xy}(\zeta)=-\sum_{n\ge0}
+   \frac{\langle\delta_x,H^n\delta_y\rangle}{\zeta^{n+1}},
+           \qquad |\zeta|>4d+\lambda ,
+\end{equation}
+has first nonzero coefficient at \(n=\|x-y\|_1\). At that length
+every path has only hopping steps and contributes \((-1)^n\)
+to the matrix element. Hence each entry is nonzero almost everywhere
+on the real line.
+
+For each cube \(Q\) fix \(F=\partial Q\) and, deterministically for
+every \(x\in F\), choose a coordinate step \(n_x\) with \(x+n_x\notin Q\).
+For an integer \(L\ge1\) take \(z_x=x+Ln_x\). Then
+\[
+               \|z_x-y\|_1=L+\|x-y\|_1\qquad(y\in Q).
+\]
+In particular the \(z_x\) are distinct. Using the same order on \(F\)
+for rows and columns, consider
+\[
+             D_{Q,L}(\zeta)=\det(G_{y,z_x}(\zeta))_{y,x\in F}.
+\]
+The shortest path from \(x\) to \(z_x\) is unique. In
+\eqref{eq:infinity} each off-diagonal entry starts at a strictly
+higher power of \(1/\zeta\) than the corresponding diagonal entry.
+Consequently the identity permutation alone gives the leading term
+\[
+       D_{Q,L}(\zeta)=(-1)^{(L+1)|F|}
+         \zeta^{-(L+1)|F|}\big(1+O_{Q,L,\omega}(|\zeta|^{-1})\big).
+\]
+By Lemma~\ref{lem:analytic}, for each fixed sample we have
+\begin{equation}\label{eq:det}
+  G_{xy}\ne0\quad(x,y\in\lat),\qquad
+  D_{Q,L}(E+\ii0)\ne0\quad(Q\text{ a cube},\ L\ge1)
+\end{equation}
+off a Lebesgue null set. Only a countable family of determinants
+has been used.
+
+The boundary values can be taken jointly measurable by using
+\(\eta=1/n\) and assigning zero on failure of finite convergence.
+Take the countable intersection of the full measure statements
+\eqref{eq:boundaryG}, \eqref{eq:det}, \eqref{eq:equation} for
+\(\rho\), and positivity of its finite matrices, also for all
+finite changes of bits and lattice translations. Fubini's theorem
+gives a deterministic set of full Lebesgue measure on which we
+may fix \(E\) and use all these statements almost surely. At such
+an energy denote the real positive semidefinite kernel by
+\[
+                           Y=\Im G=\pi\rho^\omega(E).
+\]
+No singular reference measure occurs in this section.
+
+\subsection{A change at a distant site}
+
+For a site \(z\) let \(d_z=\lambda(1-2\omega_z)\) and
+\(b_z=d_z^{-1}+G_{zz}\). Denote the changed kernel by a superscript
+\(z\). The resolvent identity before taking boundary values gives
+\((1+d_zG_{zz}(\zeta))G^z_{zz}(\zeta)=G_{zz}(\zeta)\).
+Passing to finite limits gives
+\((1+d_zG_{zz})(1-d_zG^z_{zz})=1\). In particular \(b_z\ne0\),
+and the identity for arbitrary entries becomes
+\begin{equation}\label{eq:flip}
+                  G^z_{xy}=G_{xy}-G_{xz}G_{zy}/b_z .
+\end{equation}
+
+For an almost surely finite real or complex random variable
+\(X\), write \(X^z(\omega)=X(\omega^z)\). Approximation in probability
+by a function \(X_J\) of finitely many bits indexed by \(J\) yields
+\[
+ \PP(|X^z-X|>2\eps)\le 2\PP(|X-X_J|>\eps)\qquad(z\notin J).
+\]
+Indeed \(X_J^z=X_J\) and the flip preserves \(\PP\). Such approximations
+follow by approximation of measurable sets by cylinder sets and
+truncation. In particular as \(\|z\|_1\to\infty\),
+\begin{equation}\label{eq:remote}
+ X^z-X\longrightarrow0\ \text{in probability},\qquad
+ \PP(X^z\ne X)\longrightarrow0\quad\text{if }X\text{ is integer valued}.
+\end{equation}
+We also use mixing under lattice translations. For two cylinder
+events the original first event and the translated second event have
+disjoint coordinate sets once the translation is large. Approximation
+in symmetric difference then gives mixing for all events.
+
+\begin{lemma}\label{lem:carrier}
+For almost every fixed \(E\) the probability
+\(p(E)=\PP(Y_{00}>0)\) belongs to \(\{0,1\}\). For such energies
+almost surely the diagonal entries are all positive when \(p(E)=1\)
+and all zero when \(p(E)=0\). Moreover, for almost every fixed
+\(E\) and each fixed \(x\),
+\begin{equation}\label{eq:decay}
+      G_{xz}\longrightarrow0\quad\text{in probability as }\|z\|_1\to\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On \(\{Y_{00}=0,\ Y_{zz}>0\}\) we have \(Y_{0z}=0\) by positivity,
+so \(G_{0z}\) is real and nonzero by \eqref{eq:det}. From
+\eqref{eq:flip} and symmetry,
+\[
+                   Y^z_{00}=G_{0z}^2 Y_{zz}/|b_z|^2>0 .
+\]
+Apply \eqref{eq:remote} to \(X=\ind_{\{Y_{00}>0\}}\). Covariance
+of the resolvent under translations and mixing give
+\[
+ \begin{aligned}
+ (1-p(E))p(E)
+   &=\lim_{\|z\|_1\to\infty}\PP(Y_{00}=0,\ Y_{zz}>0)\\
+   &\le\lim_{\|z\|_1\to\infty}\PP(X^z\ne X)=0 .
+ \end{aligned}
+\]
+Use countability and stationarity for the assertion about all sites.
+
+Again by symmetry, \eqref{eq:flip} gives
+\(|G_{xz}|^2=|G_{xx}-G^z_{xx}|\,|b_z|\).
+The laws of \(b_z\) coincide. For \(M,\eps>0\),
+\[
+ \PP(|G_{xz}|>\eps)
+   \le\PP(|b_0|>M)+\PP(|G_{xx}-G^z_{xx}|>\eps^2/M).
+\]
+First let \(\|z\|_1\to\infty\) using \eqref{eq:remote}, then
+\(M\to\infty\) using finiteness of \(b_0\). This proves
+\eqref{eq:decay} without any moment assumption.
+\end{proof}
+
+In what follows take
+\begin{equation}\label{eq:carrier}
+             \mathcal S=\{E\in[0,4d+\lambda]:p(E)=1\},
+\end{equation}
+using the measurable boundary versions above. This is a deterministic
+Borel set. We work at fixed typical \(E\in\mathcal S\).
+
+\subsection{A Green function column in the range of the density}
+
+Write \(Y_{xy}=\langle\psi_x,\psi_y\rangle\) in a complex
+Gram space. For a fixed finite \(F\subset\lat\) let
+\(V_F=\Span\{\psi_x:x\in F\}\). All assertions about these vectors
+can be tested on finite Gram matrices.
+
+\begin{lemma}\label{lem:escape}
+For Lebesgue-almost every fixed \(E\in\mathcal S\) and every finite
+\(F\),
+\begin{equation}\label{eq:escape}
+         \PP(\psi_z\in V_F)\longrightarrow0
+                          \qquad(\|z\|_1\to\infty).
+\end{equation}
+In particular \(Y\) has infinite rank almost surely at such an energy.
+\end{lemma}
+
+\begin{proof}
+Let \(S_F a=\sum_{x\in F}a_x\psi_x\). Then \(Y_F=S_F^*S_F\).
+The inverse on its positive spectral subspace, extended by zero on
+the kernel, is the measurable matrix
+\[
+            Y_F^\dagger=\lim_{\tau\downarrow0}Y_F(Y_F^2+\tau I)^{-1}.
+\]
+It is finite for each realization. Diagonalizing \(Y_F\) shows that
+\(S_F Y_F^\dagger S_F^*\) is the orthogonal projection onto \(V_F\).
+The squared length of the projection of \(\psi_z\) is therefore
+\[
+ \|\operatorname{proj}_{V_F}\psi_z\|^2
+   =Y_{zF}Y_F^\dagger Y_{Fz}
+   \le\|Y_F^\dagger\|\sum_{x\in F}|G_{xz}|^2 .
+\]
+This tends to zero in probability by \eqref{eq:decay}, first
+restricting the norm to be at most \(M\), then sending \(M\)
+to infinity. However \(\|\psi_z\|^2=Y_{zz}\) has a fixed law
+with no atom at zero by Lemma~\ref{lem:carrier}. For any \(a>0\),
+\[
+ \PP(\psi_z\in V_F)\le\PP(Y_{00}\le a)
+             +\PP(\|\operatorname{proj}_{V_F}\psi_z\|^2>a).
+\]
+Taking the upper limit and then \(a\downarrow0\) gives
+\eqref{eq:escape}. Thus for a fixed \(F\) the probability that
+\(V_F\) contains every \(\psi_z\) is zero. A finite dimensional span
+would be generated by some finite \(F\) from this countable family,
+and there are only countably many such sets.
+\end{proof}
+
+\begin{lemma}\label{lem:range}
+For Lebesgue-almost every fixed \(E\in\mathcal S\) and every finite
+\(F\subset\lat\),
+\begin{equation}\label{eq:range}
+         \PP(G_{Fz}\in\ran Y_F)\longrightarrow1
+                             \qquad(\|z\|_1\to\infty).
+\end{equation}
+The range is taken over \(\C\).
+\end{lemma}
+
+\begin{proof}
+For \(z\notin F\) restrict all matrices in the following calculation
+to \(F\cup\{z\}\) and let \(e_z\) be its \(z\)-th coordinate
+vector. With \(B=I+d_z e_z e_z^*G\),
+\[
+ B^{-1}=I-e_z e_z^*G/b_z,\qquad G^z=GB^{-1},\qquad
+ B^*Y^zB=Y .
+\]
+The first two identities follow by multiplication and
+\eqref{eq:flip}, and the third follows by subtracting adjoints as
+in \eqref{eq:congruence}. This calculation uses only \(b_z\ne0\).
+The columns of the transformed Gram system on \(F\) are therefore
+\[
+                  \psi_x^z=\psi_x-\frac{G_{zx}}{b_z}\psi_z
+                          \qquad(x\in F).
+\]
+On \(\{\psi_z\notin V_F\}\) the sum of \(V_F\) and \(\C\psi_z\)
+is direct. Thus the relation
+\(\sum_{x\in F}a_x\psi_x-(G_{zF}a/b_z)\psi_z=0\) forces both
+terms to vanish. Conversely these two conditions give a relation,
+so
+\begin{equation}\label{eq:relation}
+       \ker Y^z_F=\ker Y_F\cap\{a:G_{zF}a=0\}.
+\end{equation}
+
+Apply \eqref{eq:remote} to the integer-valued measurable function
+\(\rank Y_F\). It gives
+\(\PP(\rank Y^z_F=\rank Y_F)\to1\), irrespective of continuity
+of the rank as a function of the matrix entries. By
+Lemma~\ref{lem:escape} the two events needed for \eqref{eq:relation}
+and equality of ranks hold together with probability tending to
+one. On their intersection the kernels in \eqref{eq:relation}
+have the same dimension, so the row \(G_{zF}\) vanishes on
+\(\ker Y_F\). By symmetry,
+\[
+         G_{Fz}=G_{zF}^{\trp}\in\ran Y_F^{\trp}=\ran Y_F ,
+\]
+where the last equality uses that \(Y_F\) is real symmetric.
+This proves \eqref{eq:range}.
+\end{proof}
+
+\subsection{Independence on the boundary}
+
+\begin{proposition}\label{prop:boundary}
+For Lebesgue-almost every fixed \(E\in\mathcal S\), almost surely
+\(Y_{\partial Q}\) is positive definite for every cube \(Q\).
+\end{proposition}
+
+\begin{proof}
+Fix \(Q\), let \(F=\partial Q\), and take the sites \(z_x\)
+used in \eqref{eq:det}. If \(D_{Q,L}(E+\ii0)\ne0\) and all the
+columns \(G_{F,z_x}\) belong to \(\ran Y_F\), this range is
+\(\C^F\). Hence for each integer \(L\ge1\),
+\[
+ \PP(\rank Y_F<|F|)
+   \le \PP(D_{Q,L}(E+\ii0)=0)
+          +\sum_{x\in F}\PP(G_{F,z_x}\notin\ran Y_F).
+\]
+The first term vanishes by \eqref{eq:det}. The sum tends to zero
+as \(L\to\infty\) by Lemma~\ref{lem:range}, since \(F\) is fixed.
+Neither independence nor mutual separation of the exterior sites
+is needed. The left side is independent of \(L\) and hence zero.
+Positivity of \(Y_F\) and countability of the cubes finish the proof.
+\end{proof}
+
+\section{Proof of the main results}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(d\ge2\) and \(0<\lambda<\infty\) in \eqref{eq:model}.
+Proposition~\ref{prop:simple} and \eqref{eq:fiberrank} give
+multiplicity one for \(M_\omega\)-almost every energy for almost
+every sample. This includes the singular continuous part. At an
+eigenvalue \(E\) the projection \(\ind_{\{E\}}(H_\omega)\) is
+nonzero, so \(M_\omega(\{E\})=\nu_\omega(\{E\})>0\). The range
+of this projection is the fiber over this atom in the spectral representation.
+No atom can belong to the exceptional \(M_\omega\)-null set of
+that sample. Hence all eigenvalues are simple, proving part (i).
+
+For part (ii) take \(\mathcal S\) from \eqref{eq:carrier}.
+By Lemma~\ref{lem:carrier}, Proposition~\ref{prop:boundary},
+\eqref{eq:boundaryG} and Fubini's theorem, for almost every sample
+the following hold at Lebesgue-almost every energy. On \(\mathcal S\)
+all diagonal densities are positive and all boundary matrices
+are positive definite. Off \(\mathcal S\) all diagonal densities
+vanish, also outside the spectral interval. The equations
+\eqref{eq:equation} for \(\rho\) hold for all sites at once.
+By \eqref{eq:acchange} and Tonelli's theorem,
+\[
+       f_\omega(E)=\sum_x w_x\rho^\omega_{xx}(E),\qquad
+       \int f_\omega(E)\,\dd E=(\nu_\omega)_{\ac}(\R)\le1 .
+\]
+Thus \(f_\omega\) is finite and strictly positive almost everywhere
+on \(\mathcal S\) and zero almost everywhere elsewhere. This proves
+the equivalence of measures, including the case of zero mass.
+
+Fix such a sample and energy in \(\mathcal S\). For \(x\in Q^\circ\)
+the vector \(g_x=(H_\omega-E)\delta_x\) is supported in \(Q\).
+For every \(y\in Q\) we have
+\[
+ (\rho^\omega_Q g_x)_y
+  =(2d+\lambda\omega_x-E)\rho^\omega_{yx}
+                    -\sum_{z\sim x}\rho^\omega_{yz}=0
+\]
+by symmetry and \eqref{eq:equation}. If a combination of the
+\(g_x\) vanishes on \(Q\), it vanishes on the lattice, and the
+corresponding combination of the \(\delta_x\) is a finitely supported
+homogeneous solution. Lemma~\ref{lem:compact} forces every coefficient
+to be zero. Therefore
+\[
+ |\partial Q|
+   =\rank\rho^\omega_{\partial Q}
+   \le\rank\rho^\omega_Q
+   \le |Q|-|Q^\circ|=|\partial Q| .
+\]
+Equality shows that the \(g_x\) span the kernel, also when the
+interior is empty. This gives \eqref{eq:cube} simultaneously for
+all cubes. In particular for \(R\ge1\),
+\[
+ \rank\rho^\omega_{Q_R}
+   =(2R+1)^d-(2R-1)^d\ge2d(2R-1)^{d-1}\longrightarrow\infty .
+\]
+Since \(d\ge2\), this recovers the infinite rank of
+Lemma~\ref{lem:escape} directly from the cube formula.
+Equations \eqref{eq:acchange} and \eqref{eq:fiberrank} identify
+it with the absolutely continuous multiplicity.
+\end{proof}
+
+For completeness, let \(\C^{(\lat)}\) denote the finitely supported
+functions on the lattice. At the same samples and energies the
+extension by zero of \(\ker\rho^\omega_F\) for any finite \(F\)
+satisfies
+\[
+           \ker\rho^\omega_F
+       =\C^F\cap(H_\omega-E)\C^{(\lat)} .
+\]
+Indeed a relation on \(F\) has zero Gram norm in every larger cube.
+Equation~\eqref{eq:cube} in one such cube gives the inclusion from
+left to right. Conversely, enclose the support of a finitely
+supported preimage in the interior of a cube also containing \(F\)
+and restrict the resulting relation to \(F\).
+Likewise the density on every finite subset of a coordinate
+hyperplane is positive definite, since the subset lies on a face
+of some cube.
+
+\begin{proof}[Proof of Corollary~\ref{cor:pair}]
+On the singular part every two-by-two determinant of \(W^\omega\)
+vanishes almost everywhere by Theorem~\ref{thm:main}(i).
+Two neighbors lie on the boundary of a cube of side two.
+More generally, for distinct \(x,y\) put \(m=\|x-y\|_\infty\)
+and \(a_j=\min(x_j,y_j)\). The cube
+\(\prod_{j=1}^d([a_j,a_j+m]\cap\Z)\) contains both points, and
+they lie on opposite faces in a coordinate attaining the maximum.
+Part (ii) and \eqref{eq:acchange} now give
+\[
+     \det W^\omega_{\{x,y\}}(E)
+          =\frac{\det\rho^\omega_{\{x,y\}}(E)}{f_\omega(E)^2}>0
+                 \quad\text{for }(\nu_\omega)_{\ac}
+                         \text{-almost every }E .
+\]
+The two measures \(M_\omega,(\nu_\omega)_{\ac}\) are mutually
+singular and sum to \(\nu_\omega\). The indicator in \eqref{eq:pair}
+vanishes \(M_\omega\)-almost everywhere and equals one
+\((\nu_\omega)_{\ac}\)-almost everywhere. It is therefore the stated
+Radon--Nikodym derivative, simultaneously for the countably many pairs. The multiplicity assertion follows
+from the two parts of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{Declarations}
+
+\noindent\textit{Competing interests.} To be confirmed by the authors.
+
+\smallskip
+\noindent\textit{Financial support.} To be confirmed by the authors.
+
+\smallskip
+\noindent\textit{Data availability.} The proofs do not rely on an
+external data set.
+
+\smallskip
+\noindent\textit{AI statement.} OpenAI Codex was used to develop and
+check mathematical arguments, write the text and prepare the typeset
+manuscript. The authors have yet to confirm the final disclosure.
+
+\begin{thebibliography}{99}
+
+\bibitem{DS}
+J.~Ding and C.~K.~Smart,
+\textit{Localization near the edge for the Anderson Bernoulli model
+on the two dimensional lattice},
+Invent. Math. \textbf{219} (2020), 467--506.
+
+\bibitem{JL}
+V.~Jak\v{s}i\'c and Y.~Last,
+\textit{Simplicity of singular spectrum in Anderson-type Hamiltonians},
+Duke Math. J. \textbf{133} (2006), 185--204.
+
+\bibitem{LLZ}
+L.~Li, S.~Liu and L.~Zhang,
+\textit{Localization near the edge for the lattice Anderson--Bernoulli
+model in general dimension},
+arXiv:2609.30209v2 (2026), preprint.
+
+\bibitem{LZ}
+L.~Li and L.~Zhang,
+\textit{Anderson--Bernoulli localization on the three-dimensional
+lattice and discrete unique continuation principle},
+Duke Math. J. \textbf{171} (2022), 327--415.
+
+\bibitem{LT}
+C.~Liaw and S.~Treil,
+\textit{Matrix measures and finite rank perturbations of self-adjoint
+operators}, J. Spectr. Theory \textbf{10} (2020), 1173--1210.
+
+\bibitem{LW}
+L.~H.~Loomis and H.~Whitney,
+\textit{An inequality related to the isoperimetric inequality},
+Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962.
+
+\bibitem{Si}
+B.~Simon, \textit{Cyclic vectors in the Anderson model},
+Rev. Math. Phys. \textbf{6} (1994), 1183--1185.
+
+\bibitem{Sp}
+E.~Sperner, \textit{Ein Satz \"uber Untermengen einer endlichen Menge},
+Math. Z. \textbf{27} (1928), 544--548.
+
+\end{thebibliography}
+\end{document}
