@@ -1,0 +1,2129 @@
+% !TeX program = pdflatex
+\documentclass[11pt,reqno,twoside]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts,amssymb,amsmath,amsthm,mathtools,mathrsfs}
+\usepackage{geometry,indentfirst,enumitem,microtype,needspace}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Large-disorder localization for the lattice Anderson--Bernoulli model below the site percolation threshold},pdfauthor={}}
+\geometry{a4paper,textwidth=157mm,textheight=236mm,centering,headheight=13pt,headsep=16pt,footskip=25pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\linespread{1.085}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=5000
+\hfuzz=0pt
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  {\z@}{.5\baselineskip plus .05\baselineskip minus .1\baselineskip}%
+  {-.5em}{\normalfont\itshape}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{9\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{7\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{6\baselineskip}}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ct}{\mathrm C}
+\newcommand{\Jc}{\mathcal I}
+\DeclareMathOperator{\off}{off}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\spec}{spec}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\adj}{\mathrm{adj}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\trp}{\mathsf{T}}
+
+\newcommand{\I}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\textnormal{#1}}}
+
+\begin{document}
+
+\title[Large-disorder localization below the percolation threshold]
+  {Large-disorder localization for the lattice\\
+   Anderson--Bernoulli model below the\\
+   site percolation threshold}
+	\author[Liu]{Shihe Liu}
+	\address[S. Liu] {School of Mathematical Sciences,
+		Peking University,
+		Beijing 100871,
+		China}
+
+
+            
+\begin{abstract}
+We study the Anderson--Bernoulli operator on $\Z^d$, $d\ge2$, with
+potential values $0$ and $\lambda$ and with the probability of a low
+site strictly between zero and the site percolation threshold.
+For each sufficiently large $\lambda$ we prove almost sure spectral
+localization at exponential rate at least $c\log\lambda$ on $[0,4d]$
+outside open intervals of radius $\lambda^{-1/4}$ about a fixed
+finite set of Dirichlet eigenvalues.
+The proof combines probabilistic unique continuation uniform in
+the disorder strength, a sheared periodic partition and an estimate
+on the influence of free sites on a corrected eigenvalue count.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:statement}
+
+For an integer $d\ge2$ consider the random Schr\"odinger operator
+on $\ell^2(\Z^d)$ given by
+\begin{equation}\label{eq:model}
+ \begin{aligned}
+ H=H_{\lambda,\omega}&=2d\Id-A+\lambda V_\omega,&
+ (Au)(x)&=\sum_{y\sim x}u(y),\\
+ \PP(V_x=0)&=p,& \PP(V_x=1)&=1-p .
+ \end{aligned}
+\end{equation}
+Here $x\sim y$ means $\|x-y\|_1=1$ and $V_\omega$ is multiplication
+by the independent variables $V_x$. A site is low if $V_x=0$ and high
+if $V_x=1$.
+Connectivity always refers to the edges of $A$.
+Distances and diameters use $|x|=\|x\|_\infty$. A subscript $S$ on
+an operator denotes Dirichlet compression to $S$, so the diagonal of
+$(2d\Id-A)_S$ remains $2d$ even at the boundary.
+
+Let $p_c=p_c^{\mathrm{site}}(\Z^d)$ be the infimum of the values
+of $p$ for which the low component of the origin is infinite with
+positive probability. Below $p_c$ all low components are almost surely
+finite. On deleting the high sites, the remaining operator is a direct
+sum of Dirichlet Laplacians on these components. At finite disorder
+the high sites couple the components, and arbitrarily many components
+can have the same eigenvalue. For $\lambda>4d$ the spectrum lies in
+$[0,4d]\cup[\lambda,\lambda+4d]$, since $\|A\|\le2d$ and the
+diagonal has values $2d$ and $2d+\lambda$. We study the lower
+band away from the energies of components of bounded diameter.
+
+\subsection{Main results}
+
+For a positive integer $r$ define
+\begin{equation}\label{eq:exset}
+ \cE_r=\bigcup_{\substack{0\in S\subset\Z^d,\ S\ \mathrm{connected}\\
+                   \diam S\le4r}}\sigma((2d\Id-A)_S),\qquad
+ \I_\lambda(r)=
+ \{E\in[0,4d]:\dist(E,\cE_r)\ge\lambda^{-1/4}\}.
+\end{equation}
+Only subsets of $[-4r,4r]^d$ occur in the union. Moreover, on extending
+$f\in\ell^2(S)$ by zero, we have
+\[
+ \langle f,(2d\Id-A)_S f\rangle
+  =\tfrac12\sum_x\sum_{y\sim x}|f(x)-f(y)|^2>0\qquad(f\ne0).
+\]
+The unitary $J_{\mathrm{par}}f(x)=(-1)^{x_1+\cdots+x_d}f(x)$
+conjugates $A$ to $-A$, so $\cE_r=4d-\cE_r\subset(0,4d)$.
+
+\begin{theorem}\label{thm:main}
+Fix $d\ge2$ and $0<p<p_c$. There exist $r\in\N$, $\lambda_0>4d$
+and $c>0$, depending only on $d,p$, such that for every fixed finite
+$\lambda\ge\lambda_0$ the following assertions hold almost surely.
+For every $E\in\I_\lambda(r)$ and every solution $u:\Z^d\to\C$ of
+$Hu=Eu$ with $|u(x)|\le\ct_u(1+|x|)^{a_u}$ for finite
+$\ct_u,a_u\ge0$, there is a finite $\ct'_u$ such that
+\[
+ |u(x)|\le\ct'_u\lambda^{-c|x|}\qquad(x\in\Z^d).
+\]
+The range of $\ind_{\I_\lambda(r)}(H)$ is the closed linear span of
+the eigenvectors with eigenvalues in $\I_\lambda(r)$, and all these
+eigenvectors satisfy the displayed bound. For every nonempty open
+interval $O\subset\I_\lambda(r)$ the projection $\ind_O(H)$ has
+infinite rank.
+\end{theorem}
+
+In particular, writing $N_{\mathrm{exc}}=|\cE_r|$, we have
+\[
+ |[0,4d]\setminus\I_\lambda(r)|\le 2N_{\mathrm{exc}}\lambda^{-1/4}.
+\]
+We take $\lambda_0$ large enough that the right side is less than $4d$.
+The allowed set then contains an open interval and includes every
+energy in the band at distance exactly $\lambda^{-1/4}$ from $\cE_r$.
+The exceptional null set of samples may depend on $\lambda$.
+
+\begin{remark}[Reflection]\label{rem:reflection}
+An upper band statement follows under the hypothesis $0<1-p<p_c$.
+Indeed,
+\[
+ (4d+\lambda)\Id-J_{\mathrm{par}}H(V)J_{\mathrm{par}}
+   =2d\Id-A+\lambda(\Id-V)=H(1-V).
+\]
+Apply Theorem~\ref{thm:main} with low probability $1-p$ and its own
+constants $r',\lambda'_0,c'$. For $\lambda\ge\lambda'_0$ the conclusion
+transfers to $(4d+\lambda)-\I_\lambda(r')$ since $J_{\mathrm{par}}$
+preserves moduli and takes the corresponding spectral subspaces onto
+one another by spectral calculus.
+\end{remark}
+
+\subsection{Related work}
+
+Bourgain and Kenig \cite{BK05} proved localization near the bottom
+of the spectrum for the continuum Anderson--Bernoulli model. Their
+use of free sites and quantitative unique continuation underlies
+the multiscale approach to Bernoulli potentials. On the lattice
+the equation permits substantial sets of zeros. Here we need a lower
+bound on the number of appreciable coordinates among sites whose
+potentials have yet to be revealed.
+
+In dimension two with $p=1/2$, Li \cite[Theorems~1.1 and~1.4]{Li22} proved
+large-disorder localization away from finitely many Dirichlet
+energies and their reflections, with windows of the same radius as
+in \eqref{eq:exset}. His disorder parameter $\bar V$ is our $\lambda$.
+Remarks~1.2 and~1.3 of \cite{Li22} identify the centers and discuss
+the extension to $1-p_c<p<p_c$ for both bands. For the lower band we use
+subcriticality only for low sites. We follow Li in varying the
+hopping across a cut and in accounting for the resulting change of
+spectral index \cite[Definitions~2.9 and~2.16, Proposition~3.18]{Li22}.
+
+Li, Liu and Zhang \cite[Theorem~1.1]{LLZ26} treat a neighborhood of
+the spectral bottom for every $\lambda>0$. The theorem is stated for
+$d\ge4$ and symmetric bits, with extensions to $d\ge2$ and biased
+bits discussed there. Their probabilistic unique continuation theorem
+with frozen sites \cite[Theorem~3.2]{LLZ26} allows the starting radius
+to depend on $\lambda$. Their Theorem~A.1 gives a simultaneous estimate
+on compact disorder intervals for $d\ge3$ without frozen sites.
+Here the starting radius must work on an unbounded range of disorder
+strengths in the presence of a periodic set of frozen sites. We prove
+an estimate for each fixed $\lambda$ with constants uniform on that
+range. A second issue concerns the hypothesis on continuous potential
+completions in \cite[Lemma~4.2(7)]{LLZ26}. At energies in the interior
+of the band even one continuously varying site can destroy the initial
+inverse estimate (Remark~\ref{rem:continuous}).
+
+\subsection{Main ideas and new ingredients of the proof}
+
+Our finite-volume estimate takes the following form. A cube of side
+$L$ is a translate of $\{0,\ldots,L-1\}^d$, and a dyadic side is
+a power of two. Throughout we use
+\[
+ \alpha=10^{-3},\qquad \kappa=d/4,\qquad m=1/(40r).
+\]
+An estimate on an inverse includes its existence.
+
+\begin{proposition}\label{prop:fixed}
+For the choices of $r,\lambda_0$ in Theorem~\ref{thm:main}, all
+$\lambda\ge\lambda_0$, each fixed $E\in\I_\lambda(r)$ and every
+cube $P$ of dyadic side $L\ge L_*(d,p)$,
+\begin{equation}\label{eq:fixed}
+ \PP\left\{|(H_P-E)^{-1}(x,y)|
+ \le\lambda^{L^{1-\alpha}-m|x-y|}\ \text{for all } x,y\in P\right\}
+ \ge 1-L^{-\kappa}.
+\end{equation}
+\end{proposition}
+
+At the initial scales we reveal a periodic wall. With high probability
+its low components are short enough that every binary filling of the
+intervening cells produces low components of diameter at most $4r$.
+Outside the windows the low blocks have inverse norm at most
+$\lambda^{1/4}$, whereas a visit to a high site costs only
+$O(\lambda^{-1})$ in the resolvent expansion. At a center in $\cE_r$
+a low block can already be singular. The scale up to which the
+initial test is effective depends on the period $r$. Allowing the
+starting radius for continuation to grow with $\lambda$ could
+therefore force the set of centers to grow as well.
+
+A coordinate wall parallel to an allowed direction of
+propagation could contain an entire chain of large values. We shear
+the partition so that every such chain in a distinguished cone crosses
+each family of walls transversally.
+
+Two different counts control the probability of resonance at a larger
+scale. Good subboxes concentrate near-resonant eigenvectors on a
+small union of terminal bad boxes. This bounds the local spectral rank
+even as we disconnect cells far from the bad boxes. Before cutting,
+probabilistic continuation gives many free sites on which an eigenvector
+is large. To allow its boundary data to depend on the entire sample,
+we record the labels of the rows that update a positive definite
+quadratic form. Determinant growth bounds the length of this record
+uniformly in $\lambda$.
+
+A flip can move a level of a disconnected piece from one side of
+the window to the other. Subtracting the counts of these pieces
+from the full count gives a random variable whose oscillation is
+controlled by the rank on the remaining block. The signs of its
+differences are determined locally, which permits a covariance
+estimate for biased bits. A logarithmic determinant identity at two
+imaginary parts detects a change of this corrected count at each large
+coordinate, even at multiple eigenvalues.
+
+\subsection{Outline of this paper}
+
+Sections~\ref{sec:pduc} and~\ref{sec:count} prove the continuation
+and conditional eigenvalue estimates. Sections~\ref{sec:geometry}
+and~\ref{sec:mesh} construct the partition, the cuts and the local
+tests used in Section~\ref{sec:induction} to prove
+Proposition~\ref{prop:fixed}. In Section~\ref{sec:infinite} we adapt
+the spectral reduction of \cite{BK05,RZ25}. Finite sets of witness
+energies control simultaneous failures, and a short list selected
+from interior spectra can be tested in boxes independent of the interior.
+This yields a single event for all energies before any solution is chosen.
+
+\subsection{Notation}
+
+We use $Q_s(z)=\{x\in\Z^d:|x-z|\le s\}$, $Q_s=Q_s(0)$ and
+$D^{+t}=\{x:\dist(x,D)\le t\}$, with $\dist(x,\varnothing)=\infty$.
+The outer vertex boundary $\partial^+ D$ consists of sites outside $D$
+adjacent to $D$. We use $|D|$ for cardinality or Lebesgue measure,
+$\|\cdot\|$ for the $\ell^2$ operator norm and $\delta_x$ for the
+coordinate unit vector at $x$. Inner products are linear in the
+second variable. Logarithms are natural unless indicated
+otherwise. Positive constants $\ct,c$ may change from line to line.
+In the finite-volume estimates they are independent of $E,\lambda$
+and the varying scales unless specified otherwise.
+
+\section{Uniform probabilistic unique continuation}\label{sec:pduc}
+
+In this section $0<p<1$. We call a site \emph{frozen} if its potential has been
+prescribed, and \emph{free} if its bit still has the law in
+\eqref{eq:model}. A chain of length $m$ in direction $e_1$ is a
+sequence $x_0,\ldots,x_m$ with increments in
+\[
+ \cC=\{e_1,2e_1\}\cup\{e_1\pm e_i:2\le i\le d\},
+\]
+where $e_1,\ldots,e_d$ are the coordinate vectors. Signed permutations
+give the chains in the other coordinate directions. We use
+\[
+ \gamma=\frac{d-1}{d},\qquad
+ J=\min\{j\ge1:\gamma^j\le 1/32\},\qquad
+ \chi=\frac{1}{1000(J+1)}.
+\]
+
+\begin{lemma}[Continuation on free sites]\label{lem:pduc}
+For each $K\ge0$ there are positive constants $\ct,R_0$ depending only on $d,p,K$
+with the following property. Fix $\lambda\ge2$, $E\in[0,4d]$ and
+an integer $R\ge R_0$. Suppose the deterministic frozen set
+$F\subset Q_R$ satisfies
+\begin{equation}\label{eq:chain}
+ \#\{i:x_i\notin F\}\ge 3m/4
+ \quad\text{for every $e_1$-chain in $Q_R$ of length $m\ge\chi R$.}
+\end{equation}
+Prescribe arbitrary $V_x\in[0,1]$ on $F$ and sample the bits off $F$
+in $Q_R$ independently. With probability at least $1-e^{-R^{1/3}}$,
+every $z\in\R$ and $u:Q_R\to\R$ satisfying
+\begin{equation}\label{eq:pduchyp}
+ Hu=zu\ \text{on }Q_{R-1},\qquad
+ |z-E|\le\lambda^{-\ct R},\qquad
+ 0<\|u\|_\infty\le\lambda^{KR}|u(0)|
+\end{equation}
+obey
+\[
+ \#\{x\in Q_R\setminus F:|u(x)|\ge\lambda^{-\ct R}|u(0)|\}
+ \ge R^{15d/16}.
+\]
+\end{lemma}
+
+The event may depend on $E$ and $\lambda$. The uniformity of $R_0$
+allows us to fix the period of the partition in Section~\ref{sec:geometry}
+before choosing $\lambda$. We need the lemma only for real solutions,
+as our finite-volume matrices are real symmetric.
+
+\subsection{Propagation for random linear forms}
+
+In the reconstruction below the input consists of boundary values of
+a solution and can depend on the entire potential. Following
+\cite[Lemma~2.3]{LLZ26}, we record a small number of target labels
+and prove a probability bound for each fixed record. Here we control
+the length of the record by a determinant.
+
+\begin{lemma}[Propagation]\label{lem:propagation}
+Partition a finite family of independent bits of law \eqref{eq:model}
+into $b\ge1$ nonempty blocks. Fix integers $k,B\ge1$. To each bit $j$ of block $f$ associate a
+source row $S_{fj}\in\R^k$ determined by the preceding blocks.
+In block $f$ let $Y_{fi}\in\R^k$, $1\le i\le B$, be target rows
+determined by blocks $1,\ldots,f$, with $\|Y_{fi}\|_2\le T$.
+For each $f,j,i$ assume that, with the other bits fixed,
+\begin{equation}\label{eq:response}
+ Y_{fi}^{(1)}-Y_{fi}^{(0)}=c_{fji}S_{fj},\qquad |c_{fji}|\ge2,
+\end{equation}
+where the superscript gives the value of bit $j$ in block $f$.
+For $\delta,\tau,U>0$ and $\theta\in\R^k$ define
+\[
+ P_\delta=\#\{f:\max_j|S_{fj}\theta|\ge\delta\},\qquad
+ M_\tau=\#\{(f,i):|Y_{fi}\theta|>\tau\}.
+\]
+Let $n=bB$, $a_p=(1-e^{-1})\min(p,1-p)$ and
+\[
+ D=\left\lfloor\frac{k\log(1+nU^2T^2/\tau^2)}
+                     {\log(1+\delta^2/((n+1)\tau^2))}\right\rfloor.
+\]
+For each $t>0$, with probability at least $1-e^{-t}$, simultaneously
+for all $\|\theta\|_2\le U$,
+\begin{equation}\label{eq:propagation}
+ 2M_\tau\ge B\big(a_pP_\delta-D(1+\log(n+1))-t\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a positive definite matrix $M$ define the norm
+$w_M(Y)=(YM^{-1}Y^{\mathsf T})^{1/2}$ on rows. Given the bits and
+an input with $\|\theta\|_2\le U$, start with $M_0=U^{-2}\Id_k$.
+Visit the blocks in order $f=1,\ldots,b$. After $j$ updates, look for
+the first label $(f,i)$ in the current block for which
+\[
+ w_{M_j}(Y_{fi})\ge h:=\delta/\sqrt{n+1},
+ \qquad |Y_{fi}\theta|\le\tau.
+\]
+If such a label exists, record it, use $Y_j=Y_{fi}$ to form
+$M_{j+1}=M_j+\tau^{-2}Y_j^{\mathsf T}Y_j$ and pass to the next block.
+Otherwise leave the matrix unchanged. At every stage
+\[
+ \theta^{\mathsf T}M_j\theta
+ =U^{-2}\|\theta\|_2^2+\tau^{-2}\sum_{a<j}|Y_a\theta|^2
+ \le1+j\le n+1.
+\]
+The rank-one determinant formula gives
+\[
+ \frac{\det M_{j+1}}{\det M_j}
+ =1+\tau^{-2}Y_jM_j^{-1}Y_j^{\mathsf T}
+ =1+\frac{w_{M_j}(Y_j)^2}{\tau^2}
+ \ge1+\frac{\delta^2}{(n+1)\tau^2}.
+\]
+After $m$ updates, $M_m\preceq(U^{-2}+nT^2/\tau^2)\Id_k$, so
+\[
+ \left(1+\frac{\delta^2}{(n+1)\tau^2}\right)^m
+ \le\frac{\det M_m}{\det M_0}
+ \le(1+nU^2T^2/\tau^2)^k.
+\]
+Taking logarithms gives $m\le D$. Padding the list of labels with
+zeros leaves at most $(n+1)^D$ possible records.
+
+Fix one record in advance. Perform the indicated updates on the
+random rows without testing any input. The matrix $M$ just before
+block $f$ is measurable with respect to $\cF_{f-1}$,
+the $\sigma$-field generated by the preceding blocks. Define the indicators
+\[
+ A_f=\ind_{\{\max_j w_M(S_{fj})\ge h\}},\qquad
+ I_f=A_f\ind_{\{\#\{i:w_M(Y_{fi})\ge h\}\ge B/2\}}.
+\]
+On $A_f=1$ choose the first qualifying source using $\cF_{f-1}$,
+and reveal all other bits in block $f$. For every $i$,
+\[
+ w_M(Y_{fi}^{(1)})+w_M(Y_{fi}^{(0)})
+ \ge w_M(Y_{fi}^{(1)}-Y_{fi}^{(0)})\ge2h
+\]
+by \eqref{eq:response}. One choice of the remaining bit thus gives
+at least $B/2$ qualifying targets. Its conditional probability is at
+least $\min(p,1-p)$. Averaging over the other bits in the block yields
+\begin{align*}
+ \E[e^{a_p A_f-I_f}\mid\cF_{f-1}]
+ &=e^{a_p A_f}\big(1-(1-e^{-1})\PP(I_f=1\mid\cF_{f-1})\big)\\
+ &\le e^{a_p A_f}(1-a_p A_f)\le1.
+\end{align*}
+Iteration bounds $\E\exp(\sum_f(a_p A_f-I_f))$ by one for each
+record. Hence the probability that some record satisfies
+$\sum_f(a_p A_f-I_f)>D\log(n+1)+t$ is at most
+$(n+1)^D e^{-D\log(n+1)-t}=e^{-t}$.
+
+On the complementary event take any input and use its actual record.
+At each block $|S\theta|\le w_M(S)(\theta^{\mathsf T}M\theta)^{1/2}$
+gives $P_\delta\le\sum_f A_f$. Whenever $I_f=1$ and no update occurs,
+at least $B/2$ targets have modulus greater than $\tau$. Thus
+$2M_\tau\ge B(\sum_f I_f-D)$, proving \eqref{eq:propagation}.
+No conditioning on the occurrence of the record is involved.
+\end{proof}
+
+\subsection{Reconstruction and the diagonal lines}
+
+We prove Lemma~\ref{lem:pduc} using the geometry of
+\cite[Theorem~3.6 and Construction~3.8]{LLZ26}. Take
+\[
+ \ell=\left\lfloor\frac R{10(J+1)}\right\rfloor,\qquad
+ r_j=(1+4j)\ell\quad(0\le j\le J),\qquad r_J<R/2 .
+\]
+For $0\le j<J$ abbreviate $r'=r_j$, $s=r'+3\ell$.
+Define $h=0$ off $Q_s$ and, in order of increasing first coordinate,
+\begin{equation}\label{eq:height}
+ h(x)=\ind_{\{x\notin F\}}+\min_{v\in\cC}h(x-v)
+ \qquad(x\in Q_s).
+\end{equation}
+For $1\le i\le\lfloor\ell/8\rfloor$ let
+$D_i=\{h\ge i\}$ and $B_i=\{h=i\}\setminus F$.
+Starting from $x\in Q_{r'+\ell+1}$, follow minimizing predecessors
+until the first exit from $Q_s$. This requires $m\ge\ell\ge\chi R$ steps,
+as the distance to $Q_s^c$ is at least $2\ell$. In reverse order
+the path is an $e_1$-chain in $Q_{s+2}\subset Q_R$. Only its first
+vertex is omitted from the sum of free-site indicators giving $h(x)$.
+Thus \eqref{eq:chain} gives $h(x)\ge3m/4-1$, whence
+\begin{equation}\label{eq:deep}
+ Q_{r'+\ell+1}\subset D_i\setminus B_i
+ \qquad(1\le i\le\lfloor\ell/8\rfloor).
+\end{equation}
+
+For $x\in D_i\setminus B_i$, \eqref{eq:height} gives
+$\min_{v\in\cC}h(x-v)=h(x)-\ind_{\{x\notin F\}}\ge i$.
+Consequently arbitrary values on $B_i$ determine an array on $D_i$
+by the triangular recursion
+\begin{equation}\label{eq:rec}
+ u(x)=(2d-E+\lambda V_{x-e_1})u(x-e_1)
+        -\sum_{v\in\cC\setminus\{e_1\}}u(x-v)
+ \qquad(x\in D_i\setminus B_i).
+\end{equation}
+This is the equation at $x-e_1\in Q_{R-1}$. A solution at $E$ is
+recovered from its own data, even though arbitrary data need not
+satisfy the unused equations.
+
+Let $D_*=8d$. At any energy in $[-1,4d+1]$ the absolute coefficient
+sum in \eqref{eq:rec} is bounded by $A_{\mathrm{rec}}=\lambda+4d$, with
+$A_{\mathrm{rec}}+1\le\lambda^{D_*}$. If two arrays differ by at most $\varepsilon$
+on $B_i$ and their recursions at the same energy differ by additive
+errors of size at most $\varepsilon'$, then along at most $2s$
+successive levels the supremum of their difference is bounded by
+\[
+ A_{\mathrm{rec}}^{2s}\varepsilon+\sum_{a=0}^{2s-1}A_{\mathrm{rec}}^a\varepsilon'
+ \le T(\varepsilon+\varepsilon'),\qquad T=\lambda^{D_*R}.
+\]
+In particular every row of the reconstruction map has $\ell^1$ norm
+at most $T$. Solving instead for $u(x)$ at $x+e_1$ gives
+\begin{equation}\label{eq:forward}
+ |u(x)|\le A_{\mathrm{rec}}\max_{v\in\cC}|u(x+v)|,\qquad
+ \max_{v\in\cC}|u(x+v)|\ge\lambda^{-D_*}|u(x)|.
+\end{equation}
+This holds in every signed coordinate direction wherever the equation
+at the indicated neighbor is available, with zero extension for a
+Dirichlet cube.
+
+Fix $i$, a nonempty subset $A_0\subset B_i$ of size $k$ and
+\[
+ \nu\in\cV:=\{e_1-e_2\}\cup\{e_1+e_i:2\le i\le d\}.
+\]
+Use $\theta\in\R^k$ on $A_0$ and zero on $B_i\setminus A_0$ in
+\eqref{eq:rec}. Condition on all free bits in $Q_R\setminus Q_{r'}$.
+The remaining bits form blocks on lines parallel to $\nu$, one
+block per line meeting $Q_{r'}\setminus F$. This set is nonempty by
+\eqref{eq:chain} applied to the segment from $0$ to $\ell e_1$.
+The rows giving the values at these free sites are the source rows.
+
+By a signed permutation of the transverse axes take $\nu=e_1+e_2$.
+The lines are ordered lexicographically by
+$(x_1-x_2,x_3,\ldots,x_d)$. If $x_+$ is the last lattice point
+of the line in $Q_{r'}$ in direction $\nu$, take the first
+$B=\lfloor\ell/4\rfloor$ sites outside $F$ among
+\[
+ x_++e_1+t\nu,\qquad 1\le t\le\ell .
+\]
+Including $t=0$ gives a chain, so at least $3\ell/4-1$ sites are
+available. The $B$ chosen sites are our targets. The conditioning
+fixes their bits, while their reconstructed values can depend on the
+interior bits. The targets lie in $Q_{r'+\ell+1}\setminus Q_{r'}$
+and are distinct, since translation by $e_1$ preserves distinct lines.
+
+In expanding \eqref{eq:rec} backwards, $x_1-x_2$ never increases.
+It is preserved only by the step $-\nu$, which also preserves the
+transverse coordinates $x_3,\ldots,x_d$. The factor $V_y$ can
+occur only on the step $y+e_1\to y$, which decreases $x_1-x_2$ by
+one. Hence a source row depends only on earlier blocks. A target
+starts one unit higher in $x_1-x_2$.
+To read a bit at the source level it must therefore take only
+$-\nu$ steps before reading it. Those steps preserve the remaining
+line labels, so at that level only the current block can enter. For a source $y$ in this block the target has the form
+$y+e_1+a\nu$. The only path to $y+e_1$ consists of $a$ steps
+$-\nu$, and by \eqref{eq:deep} no point of this segment is in $B_i$.
+The change of the target value upon switching $V_y$ from zero to
+one is therefore exactly
+\[
+ (-1)^a\big((2d-E+\lambda)-(2d-E)\big)u(y)
+ =(-1)^a\lambda u(y).
+\]
+This holds for every input, proving the row identity
+\eqref{eq:response} with $|c_{fji}|=\lambda\ge2$.
+
+\subsection{Uniform thresholds and iteration}
+
+For $0\le j\le J$ take
+\[
+ H_j=\lambda^{-(1+4j)D_*R},\qquad
+ \delta_j=H_j/2,\qquad \tau_j=H_j\lambda^{-2D_*R},
+ \qquad U=\lambda^{(K+1)R}.
+\]
+For every system just constructed the numbers $n$ of targets and
+$k$ of input coordinates are at most $(2R+1)^d$. In Lemma~\ref{lem:propagation}
+both logarithms in the bound on $D$ can be compared with $R\log\lambda$.
+Indeed, for $j<J$,
+\begin{align*}
+ \log(1+nU^2T^2/\tau_j^2)
+ &\le \log(2n)+\big(2(K+1)+8(j+1)D_*\big)R\log\lambda\\
+ &\le \ct_{d,K} R\log\lambda,\\
+ \log\!\left(1+\frac{\delta_j^2}{(n+1)\tau_j^2}\right)
+ &\ge 4D_*R\log\lambda-\log(4(n+1))\ge D_*R\log\lambda .
+\end{align*}
+Thus $D\le\ct_{d,K}k$ uniformly for $\lambda\ge2$.
+With $t=(d+4)k\log R+2R^{1/3}$, \eqref{eq:propagation} gives
+\begin{equation}\label{eq:systemall}
+ 2M_{\tau_j}\ge B\big(a_p P_{\delta_j}-\ct_1 k\log R-2R^{1/3}\big)
+ \qquad(\|\theta\|_2\le U)
+\end{equation}
+except with conditional probability at most $R^{-(d+4)k}e^{-2R^{1/3}}$.
+After averaging over the exterior bits, we sum over all $j,i,\nu$
+and nonempty $A_0\subset B_i$. The probability of any failure is at most
+\[
+ dJR e^{-2R^{1/3}}\big((1+R^{-d-4})^{(2R+1)^d}-1\big)
+ \le\ct_d R^{-3}e^{-2R^{1/3}}\le e^{-R^{1/3}} .
+\]
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:pduc}]
+On the event just obtained take $z,u$ as in \eqref{eq:pduchyp}
+with $\ct=K+(4J+4)D_*$ and normalize $u(0)=1$. Consider the
+increasing sets
+\[
+ S_j=\{x\in Q_{r_j}\setminus F:|u(x)|\ge H_j\},\qquad m_j=|S_j|.
+\]
+Starting at zero, choose a maximizing increment in \eqref{eq:forward}
+at each of $B$ steps. The chain stays in $Q_\ell$ since $2B\le\ell$,
+and its values have modulus at least $\lambda^{-D_* B}\ge H_0$.
+As $B\ge\chi R$ for large $R$, \eqref{eq:chain} gives $m_0\ge3B/4\ge c_d R$.
+
+For $j<J$ the $B_i$ are disjoint subsets of $Q_{r_{j+1}}\setminus F$.
+Since $\sum_i|B_i\cap S_{j+1}|\le m_{j+1}$, we may choose $i$ with
+\[
+ A_0=B_i\cap S_{j+1},\qquad k=|A_0|\le10m_{j+1}/\ell .
+\]
+Reconstruct $\widetilde u$ at $E$ from $\theta=u|_{A_0}$ and zero
+on $B_i\setminus A_0$. The discarded data are bounded by $H_{j+1}$,
+and the extra term in \eqref{eq:rec} for $u$ is $(E-z)u(x-e_1)$.
+Since $\lambda^{KR}|z-E|\le\lambda^{-(4J+4)D_*R}\le H_{j+1}$,
+\begin{equation}\label{eq:recon-error}
+ \|u-\widetilde u\|_{\ell^\infty(D_i)}
+ \le T(H_{j+1}+\lambda^{KR}|z-E|)
+ \le 2\tau_j\lambda^{-D_*R}\le\tau_j/4.
+\end{equation}
+Thus $k>0$, as otherwise $\widetilde u(0)=0$. Also
+$\|\theta\|_2\le(2R+1)^{d/2}\lambda^{KR}\le U$.
+
+The two vectors $e_1\pm e_2$ span the first two coordinate axes,
+and each remaining vector in $\cV$ adds one new axis. In this real
+basis let $X$ be the coordinate vector of a
+uniform point of $S_j$ and $X_{\widehat i}$ its projection omitting
+coordinate $i$. For a finite law $(p_y)$ write
+$\mathsf H(Y)=-\sum_{p_y>0}p_y\log p_y$ and use conditional entropy
+averaged over the conditioning variables. Expanding the entropy of
+each projection in coordinate order leaves out the $i$th conditioning
+variable for $t>i$. Reinserting it can only decrease entropy by
+concavity. Hence
+\begin{align*}
+ \sum_{i=1}^d\log|\supp X_{\widehat i}|
+ &\ge\sum_{i=1}^d\mathsf H(X_{\widehat i})\\
+ &\ge\sum_{i=1}^d\sum_{t\ne i}
+ \mathsf H(X_t\mid X_1,\ldots,X_{t-1})
+ =(d-1)\log m_j .
+\end{align*}
+For some $\nu\in\cV$ at least $m_j^\gamma$ lines parallel to $\nu$
+therefore meet $S_j$. Lattice points on each such line are spaced
+by $\nu$, since its first coordinate is one.
+
+For this direction \eqref{eq:recon-error} gives
+$P_{\delta_j}\ge m_j^\gamma$ since $H_j-\tau_j/4\ge\delta_j$.
+Every target counted by $M_{\tau_j}$ belongs to $S_{j+1}$, as
+$3\tau_j/4\ge H_{j+1}$. Moreover
+$2R^{1/3}/m_j^\gamma\le\ct_d R^{1/3-\gamma}=o(1)$. Thus
+\eqref{eq:systemall} and the choice of $i$ yield
+\[
+ (2+10\ct_1 B\ell^{-1}\log R)m_{j+1}
+ \ge (a_p B/2)m_j^\gamma,\qquad
+ m_{j+1}\ge c_1\frac R{\log R}m_j^\gamma .
+\]
+Since $J$ depends only on $d$ and $m_0\ge c_d R$, iteration gives
+\begin{align*}
+ m_J&\ge c_2(R/\log R)^{1+\gamma+\cdots+\gamma^{J-1}}m_0^{\gamma^J}\\
+ &\ge c_3(R/\log R)^{(1-\gamma^J)/(1-\gamma)+\gamma^J}
+ =c_3(R/\log R)^{d-(d-1)\gamma^J}.
+\end{align*}
+Since $d-(d-1)\gamma^J\ge31d/32$, we obtain
+$m_J/R^{15d/16}\ge c_3R^{d/32}/(\log R)^d\ge1$ for large $R$. Finally
+$H_J\ge\lambda^{-\ct R}$, and all lower bounds on $R$ are
+independent of $\lambda$.
+\end{proof}
+
+\section{A conditional eigenvalue estimate}\label{sec:count}
+
+After a cut, changing one potential can move an eigenvalue of a
+small piece across a fixed level of the remaining block. The index
+of that level in the full spectrum then changes.
+Li distinguishes the two types of flips according to whether such
+a crossing occurs \cite[Section~3.3, proof of Claim~3.23]{Li22}.
+We subtract the counts of the pieces, using the direction of each
+resulting change to estimate the total influence of the free sites.
+
+\subsection{Oscillation of the corrected count}\label{subsec:osc}
+Let $U=X\sqcup S_1\sqcup\cdots\sqcup S_l$ be a finite set with a
+specified partition. The free sites form a set
+$\Sigma\subset\bigcup_i S_i$. In this section $n=|\Sigma|$ and
+$\Sigma_i=\Sigma\cap S_i$ with $|\Sigma_i|\le M$. The symbols $M,k,q$ are local to this section.
+On $\ell^2(U)$ consider
+\[
+ B=B_*+\lambda\sum_{x\in\Sigma}V_xP_x,\qquad
+ P_x=\delta_x\delta_x^*,\qquad B^\xi=B+\xi T\quad(0\le\xi\le1),
+\]
+where $\lambda>0$, the matrices $B_*,T$ are fixed and Hermitian,
+and the $V_x$ are independent with $\PP(V_x=0)=p=1-\PP(V_x=1)$,
+$0<p<1$. We assume that the cut at $\xi=1$ gives
+\[
+ B^1=A_X\oplus\bigoplus_{i=1}^l A_i
+\]
+on the indicated partition. Thus $A_X$ is fixed and $A_i$ depends
+only on the variables in $\Sigma_i$, through the same diagonal
+perturbations $\lambda V_xP_x$ as in $B$.
+
+For a Hermitian matrix $A$ let $n(A;t)=\Tr\ind_{(-\infty,t)}(A)$,
+counting multiplicities. Given $E\in\R$, $0<b\le\lambda$ and $k\ge0$,
+assume for every binary assignment on $\Sigma$ that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $[E-b,E+b]$ contains no eigenvalue of any $A_i$ and at most
+$k$ eigenvalues of $A_X$, with multiplicities,
+\item for each $\xi\in[0,1]$, every unit eigenvector $v$ of $B^\xi$
+with eigenvalue in $[E-2b,E+2b]$ satisfies $|v^*Tv|\le b/4$.
+\end{enumerate}
+With $b'=b/2$, we claim that the corrected count
+\begin{equation}\label{eq:corrected}
+ C_t=n(B;t)-\sum_i n(A_i;t)
+\end{equation}
+satisfies, uniformly over the assignments,
+\begin{equation}\label{eq:width}
+ n(A_X;E-b)\le C_t\le n(A_X;E+b)\qquad (|t-E|\le b').
+\end{equation}
+
+Indeed, for fixed bits, let $e_j(\xi)$ be the eigenvalues of
+$B^\xi$ in nondecreasing order. Min--max gives
+$|e_j(\xi+a)-e_j(\xi)|\le |a|\norm{T}$.
+At a differentiability point with $|e_j(\xi)-E|\le 2b$, choose
+$a\to0$ along a sequence for which unit eigenvectors $v_a$
+at $e_j(\xi+a)$ converge to $v$. Since $B^\xi v=e_j(\xi)v$,
+\[
+ (e_j(\xi+a)-e_j(\xi))v^*v_a
+   =v^*(B^{\xi+a}-B^\xi)v_a=a v^*Tv_a .
+\]
+Hence $|e'_j(\xi)|=|v^*Tv|\le b/4$ even at a multiple eigenvalue
+where the derivative exists. On any subinterval $[u,w]$ where
+$|e_j(\xi)-E|\le2b$, absolute continuity gives
+\[
+ |e_j(w)-e_j(u)|\le\int_u^w |e'_j(\xi)|\,\dd\xi
+ \le (w-u)b/4\le b/4 .
+\]
+A traversal of either $[E-b,E-b']$ or $[E+b',E+b]$ would give
+a subinterval of this kind with displacement $b/2$. Consequently
+$e_j(1)<E-b$ implies $e_j(0)<t$, and $e_j(1)\ge E+b$ implies
+$e_j(0)>t$ for $|t-E|\le b'$. This yields
+\[
+ n(B^1;E-b)\le n(B;t)\le n(B^1;E+b).
+\]
+As $n(A_i;\cdot)$ is constant on $[E-b,E+b]$, subtracting the
+sum in \eqref{eq:corrected} gives \eqref{eq:width}.
+
+For example, take $T=0$, $A_X=[E]$, and $l$ singleton pieces with
+entries $E+\lambda(V_i-1/2)$, where $0<b<\lambda/2$. Then $k=1$
+suffices, yet $n(B;E)=\#\{i:V_i=0\}$ ranges from $0$ to $l$.
+The correction gives $C_E=0$ throughout.
+
+\subsection{An influence estimate for biased Bernoulli variables}
+For a function $f$ of the free variables denote by $f_x^{(a)}$
+its value with $V_x$ replaced by $a$, and let
+$\Delta_x f=f_x^{(1)}-f_x^{(0)}$.
+
+\begin{lemma}[Influence of the free sites]\label{lem:influence}
+For the matrices $B,A_i$ above, if at a fixed $t$ the range of
+$C_t$ has diameter at most $k$, then
+\begin{equation}\label{eq:influence}
+ \E\sum_{x\in\Sigma}|\Delta_x C_t|
+ \le\frac{k\sqrt{Mn}}{2\sqrt{p(1-p)}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The strict count $n(A;t)$ is the maximal dimension of a subspace on
+which $A-t$ is negative definite. Intersecting such a subspace with
+$\ker P_x$ gives
+\[
+ n(A;t)-1\le n(A+\lambda P_x;t)\le n(A;t),
+\]
+including when $t$ is an eigenvalue. For $x\in\Sigma_i$, both
+$\Delta_x n(B;t)$ and $\Delta_x n(A_i;t)$ thus belong to $\{-1,0\}$.
+By subtraction,
+\[
+ \Delta_x C_t\in
+ \begin{cases}
+  \{-1,0\},&\Delta_x n(A_i;t)=0,\\
+  \{0,1\},&\Delta_x n(A_i;t)=-1.
+ \end{cases}
+\]
+In particular $|\Delta_x C_t|=\epsilon_x\Delta_x C_t$ with
+$\epsilon_x=-1-2\Delta_x n(A_i;t)\in\{-1,1\}$. The two evaluations defining
+this sign fix $V_x$ successively at $1$ and $0$, so $\epsilon_x$
+depends only on the variables in $\Sigma_i\setminus\{x\}$.
+
+Let $\mathcal F_x=\sigma(V_y:y\in\Sigma\setminus\{x\})$ and
+$\bar p=1-p$. Conditional on $\mathcal F_x$,
+\begin{align*}
+ \E[C_t\epsilon_x(V_x-\bar p)\mid\mathcal F_x]
+ &=\epsilon_x\big(\bar p(1-\bar p)(C_t)_x^{(1)}
+                 -p\bar p(C_t)_x^{(0)}\big)\\
+ &=p\bar p\,|\Delta_x C_t|.
+\end{align*}
+Each $Z_i=\sum_{x\in\Sigma_i}\epsilon_x(V_x-\bar p)$ has mean
+zero by the same conditioning. Different $Z_i$ are independent
+since the $\Sigma_i$ are disjoint. The summands within $Z_i$ may
+be dependent. Cauchy--Schwarz gives
+\[
+ \E Z_i^2\le |\Sigma_i|\sum_{x\in\Sigma_i}\E(V_x-\bar p)^2
+ =p\bar p\,|\Sigma_i|^2,\qquad
+ \sum_i|\Sigma_i|^2\le M n .
+\]
+For the midpoint $a$ of the smallest interval containing the range
+of $C_t$ we have $\Var(C_t)\le\E(C_t-a)^2\le k^2/4$. Hence
+\begin{align*}
+ p\bar p\,\E\sum_{x\in\Sigma}|\Delta_x C_t|
+ &=\Cov\Big(C_t,\sum_i Z_i\Big)\\
+ &\le\sqrt{\Var(C_t)}\Big(\sum_i\E Z_i^2\Big)^{1/2}
+ \le \frac{k}{2}\sqrt{p\bar p\,Mn} .
+\end{align*}
+Dividing by $p\bar p$ proves \eqref{eq:influence}.
+\end{proof}
+
+\subsection{Detection by a logarithmic determinant}
+Suppose $0<h\le1$ and $0<s\le bh^4/128$. For a given configuration
+assume that $Bv=ev$, $\norm{v}_2=1$, $|e-E|\le s$ and
+$|v(x)|\ge h$ at some $x\in\Sigma$. Flipping $V_x$ gives
+$B'=B+\mu P_x$ with $\mu=\lambda(1-2V_x)$. For $z_a=E+\ii a$,
+$a>0$, the rank-one determinant formula gives
+\begin{align*}
+ D_a=\frac{\det(B'-z_a)}{\det(B-z_a)}
+ &=\det\big(\Id+\mu P_x(B-z_a)^{-1}\big)\\
+ &=1+\mu\langle\delta_x,(B-z_a)^{-1}\delta_x\rangle .
+\end{align*}
+Complete $v$ to an orthonormal eigenbasis $(v_j)$ of $B$, with
+eigenvalues $(e_j)$ in nondecreasing order. All terms in
+\[
+ \Im\langle\delta_x,(B-E-\ii a)^{-1}\delta_x\rangle
+ =\sum_j\frac{a|v_j(x)|^2}{(e_j-E)^2+a^2}
+\]
+are nonnegative, so the term of $v$ alone suffices even when $e$ is
+multiple. Since $b'\le\lambda$,
+\[
+ |D_s|\ge|\Im D_s|\ge\frac{\lambda s h^2}{(e-E)^2+s^2}
+ \ge\frac{\lambda h^2}{2s},\qquad
+ |D_{b'}|\le1+\lambda/b'\le 2\lambda/b'.
+\]
+
+To express the gain in terms of counts, let
+\[
+ F(t)=\log|t-z_s|-\log|t-z_{b'}|
+ =\frac12\log\frac{(t-E)^2+s^2}{(t-E)^2+(b')^2}.
+\]
+Thus $F'(t)=K_s(t-E)$ with
+$K_s(u)=u/(u^2+s^2)-u/(u^2+(b')^2)$.
+For the ordered eigenvalues $e'_j$ of $B'$, integration gives
+\begin{equation}\label{eq:log}
+ \begin{aligned}
+ \log\frac{b'h^2}{4s}
+ &\le\log\left|\frac{D_s}{D_{b'}}\right|
+ =\sum_j\big(F(e'_j)-F(e_j)\big)\\
+ &=\sum_j\int_{e_j}^{e'_j}K_s(t-E)\,\dd t\\
+ &=\int_\R K_s(t-E)\big(n(B;t)-n(B';t)\big)\,\dd t .
+ \end{aligned}
+\end{equation}
+Indeed the signed indicator for the $j$th integral is
+$\ind_{\{e_j<t\}}-\ind_{\{e'_j<t\}}$ up to endpoints.
+Since $K_s$ is odd and positive on $(0,\infty)$, for $a\ge0$
+\begin{equation}\label{eq:kernel-mass}
+ \int_{|u|>a}|K_s(u)|\,\dd u
+ =\left[\log\frac{u^2+s^2}{u^2+(b')^2}\right]_{a}^{\infty}
+ =\log\frac{a^2+(b')^2}{a^2+s^2}.
+\end{equation}
+This is $2\log(b'/s)$ at $a=0$ and at most $\log 2$ at $a=b'$.
+
+By interlacing the count difference in \eqref{eq:log} has modulus
+at most one, so the contribution from $|t-E|>b'$ has modulus at
+most $\log 2$. For $x\in\Sigma_i$ let $A'_i=A_i+\mu P_x$ be the
+corresponding block after the flip. The gap in (i) for both
+assignments makes $n(A_i;t)-n(A'_i;t)$ constant on $|t-E|\le b'$.
+Oddness therefore gives
+\[
+ \int_{E-b'}^{E+b'}K_s(t-E)\big(n(A_i;t)-n(A'_i;t)\big)\,\dd t
+ =\big(n(A_i;E)-n(A'_i;E)\big)\int_{-b'}^{b'}K_s(u)\,\dd u=0 .
+\]
+Subtracting inside this interval in \eqref{eq:log} leaves
+$(2V_x-1)\Delta_x C_t$. Thus
+\begin{equation}\label{eq:loggain}
+ \frac12\log\frac{b'}s
+ \le\log\frac{b'h^2}{8s}
+ \le\int_{E-b'}^{E+b'}|K_s(t-E)|\,|\Delta_x C_t|\,\dd t ,
+\end{equation}
+where the first inequality uses $s\le b'h^4/64$, or equivalently
+$h^2\sqrt{b'/s}\ge8$. No lower bound on any eigenvalue spacing
+enters \eqref{eq:loggain}.
+
+\begin{lemma}[Conditional Wegner estimate]\label{lem:count}
+For the partition and matrices of Section~\ref{subsec:osc} satisfying
+\textup{(i)} and \textup{(ii)}, let
+$0<h\le1$, $q>0$, $0<s\le bh^4/128$. Suppose that outside an event of
+probability at most $\eta$, whenever $\dist(E,\sigma(B))\le s$,
+there is a unit eigenvector $v$ of $B$ at an eigenvalue in $[E-s,E+s]$
+with $|v(x)|\ge h$ at $q$ or more sites of $\Sigma$. Then
+\begin{equation}\label{eq:wegner}
+ \PP\{\dist(E,\sigma(B))\le s\}
+ \le \eta+\frac{2k\sqrt{Mn}}{q\sqrt{p(1-p)}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $\mathcal R=\{\dist(E,\sigma(B))\le s\}$ outside the exceptional
+event, at least $q$ sites satisfy \eqref{eq:loggain}. Summing over
+all free sites before averaging, we obtain from \eqref{eq:width},
+Lemma~\ref{lem:influence} and \eqref{eq:kernel-mass} that
+\begin{align*}
+ \frac q2\log\frac{b'}s\big(\PP(\mathcal R)-\eta\big)
+ &\le\int_{E-b'}^{E+b'} |K_s(t-E)|
+       \E\sum_{x\in\Sigma}|\Delta_x C_t|\,\dd t\\
+ &\le 2\log\frac{b'}s\,\frac{k\sqrt{Mn}}{2\sqrt{p(1-p)}} .
+\end{align*}
+Cancelling the positive logarithm gives \eqref{eq:wegner}. This
+argument applies under any conditioning that fixes the partition,
+$B_*,T$ and $\Sigma$ and preserves the product law on $\Sigma$,
+provided the hypotheses hold in that conditional space.
+\end{proof}
+
+\section{Subcritical clusters, initial bounds and cuts}\label{sec:geometry}
+
+\subsection{The low cluster}
+We need exponential decay below the site threshold. For sharpness
+in site percolation see Aizenman and Barsky \cite[Theorem~7.3]{AB87}.
+We give the short argument for the required radius bound, adapting
+the finite-size method of Duminil-Copin and Tassion
+\cite[Section~2]{DCT15} for bonds. We denote
+connection by a path of low sites, including both endpoints, by
+$\leftrightarrow$.
+
+\begin{lemma}[Subcritical decay]\label{lem:percolation}
+For $0<p<p_c$ there are $\ct,c>0$ depending only on $d,p$ such that
+\[
+ f(R):=\PP_p(0\leftrightarrow\{x:|x|=R\})\le\ct e^{-cR}
+ \qquad(R\in\N).
+\]
+\end{lemma}
+\begin{proof}
+For a finite $T\ni0$, let $U_T$ be the low component of $0$ in $T$,
+empty when $0$ is high. We first find $T$ for which
+\[
+ \varphi_p(T):=\sum_{y\in\partial^+T}
+       \PP_p(y\text{ has a neighbor in }U_T)<1.
+\]
+With all sites outside $Q_n$ temporarily declared low, let
+$\theta_n(p)$ be the probability of connection from $0$ to $Q_n^c$.
+A site is pivotal if changing it changes the event. Differentiating
+the finite product law one coordinate at a time gives
+\[
+ (1-p)\theta_n'(p)
+ =(1-p)\sum_{x\in Q_n}\PP_p(x\text{ pivotal})
+ =\E_p\#\{x\in Q_n:x\text{ high and pivotal}\},
+\]
+since pivotality does not depend on the site's own state.
+
+Explore inward from $Q_n^c$, obtaining the exterior-connected low
+sites $A_0$ in $Q_n$ and their high boundary
+$D=\partial^+(A_0\cup Q_n^c)$. For each possible outcome, prescribing
+$A_0$ low and $D$ high determines the outcome, leaving the original
+product law on $S=Q_n\setminus(A_0\cup D)$. On failure of connection,
+either $0\in D$ and is pivotal, or $0\in S$. In the latter case
+$\partial^+S\subset D$ and every site of $\partial^+S$ neighboring
+$U_S$ is pivotal. Conditional expectation therefore gives
+\[
+ (1-p)\theta_n'(p)\ge
+ (1-\theta_n(p))\min\{1,\inf_{T\ni0}\varphi_p(T)\},
+\]
+where the infimum runs over finite sets containing $0$.
+If all $\varphi_p(T)\ge1$, monotonicity gives the same inequalities
+up to any $p'\in(p,p_c)$. Integration yields
+\[
+ \log\frac{1-\theta_n(p)}{1-\theta_n(p')}
+ \ge\log\frac{1-p}{1-p'},\qquad
+ \theta_n(p')\ge\frac{p'-p}{1-p}.
+\]
+As $n\to\infty$ the events decrease to membership in an infinite low
+component, contradicting $p'<p_c$.
+
+Choose the resulting $T\subset Q_t$. Given a nonempty $U_T$, only
+high sites are prescribed off $U_T$, namely its neighbors in
+$T\setminus U_T$. A low path to radius $R>t+1$ makes its last exit
+from $U_T$ to a site $y\in\partial^+T$ adjacent to $U_T$.
+The remaining path avoids $U_T$ and reaches distance at least
+$R-t-1$ from $y$. For a given $y$ its conditional probability is
+bounded by $f(R-t-1)$, since off $U_T$ the only constraints force
+sites high. Summing over the possible exits and averaging gives
+\[
+ f(R)\le\E_p|\partial^+T\cap\partial^+ U_T|\, f(R-t-1)
+ =\varphi_p(T)f(R-t-1).
+\]
+Iteration proves the claim.
+\end{proof}
+
+\subsection{A sheared periodic partition}
+
+Choose a large integer $r$, to be fixed in Section~\ref{sec:induction},
+and let $w=\lfloor r/(256d)\rfloor\ge64$, $a=\lfloor w/8\rfloor$.
+The map
+\[
+ y_1=x_1,\qquad y_i=2x_1+x_i\quad(2\le i\le d)
+\]
+is a bijection of $\Z^d$. Since $x_i=y_i-2y_1$ for $i>1$, both
+maps are $3$-Lipschitz. The wall $W$ and the cells $C_z$, $z\in\Z^d$,
+are defined by
+\begin{align*}
+ W&=\{x:\dist(y_i(x),r\Z)\le w\text{ for some }i\},\\
+ C_z&=\{x:rz_i+w<y_i(x)<r(z_i+1)-w\text{ for all }i\}.
+\end{align*}
+The cells partition $W^c$. Two different cells are separated by at
+least $2w+2$ in some $y$-coordinate, whence
+\begin{equation}\label{eq:cell}
+ |C_z|\le r^d,\qquad \diam C_z\le3r,\qquad
+ \dist(C_z,C_{z'})\ge(2w+2)/3>4a+4\quad(z\ne z').
+\end{equation}
+No connectivity of a cell is required.
+
+For each increment in $\cC$ of Section~\ref{sec:pduc}, every
+$y_i$ increases by an integer between $1$ and $4$. Along a chain
+of length $t$ in direction $e_1$, the range of $y_i$ thus meets
+at most $(4t+2w)/r+1$ wall intervals, each visited at most $2w+1$
+times. Consequently, for $t\ge r$,
+\begin{equation}\label{eq:wall-chain}
+ \#\{j:x_j\in W\}
+ \le d(2w+1)(4t/r+2)\le18dw\,t/r\le t/8.
+\end{equation}
+
+For a finite $P$ and $F\subset P$, denote by $\mathcal P(P,F)$
+the condition that all low components in $(W\cap P)\setminus F$
+have diameter $<a$. If $\mathcal P(P,\varnothing)$ fails, some
+$x\in W\cap P$ has a low path to distance $a$. By
+Lemma~\ref{lem:percolation}, for constants $\ct_0,c_0>0$ depending
+only on $d,p$,
+\begin{equation}\label{eq:initial-tail}
+ \PP\{\mathcal P(P,\varnothing)^c\}
+ \le |P| f(a)\le \ct_0|P|e^{-c_0r}.
+\end{equation}
+On $\mathcal P(P,\varnothing)$ no low wall component touches two
+cells, since that would put them at distance at most $a+1$.
+For every binary completion off the wall, a low component in $P$
+that meets $C_z$ stays in $C_z^{+a}$, and has diameter at most
+$3r+2a\le4r$. A component missing the cells is confined to the wall.
+
+\subsection{An inverse estimate stable under changes of hopping}
+
+\begin{lemma}[Initial Green function]\label{lem:initial}
+Suppose all low components in a finite $P$ have diameter at most $4r$.
+On any nearest-neighbor edges with at least one high endpoint,
+allow the entries $-1$ of $H_P$ to be replaced symmetrically by
+numbers in $[-1,0]$. For the resulting matrix $H'_P$, all
+$\lambda\ge\lambda_*(d)>4d$ and $E\in\I_\lambda(r)$,
+\begin{equation}\label{eq:initial}
+ \|(H'_P-E)^{-1}\|\le2\lambda^{1/4},\qquad
+ |(H'_P-E)^{-1}(x,y)|\le\lambda^{1-|x-y|/(20r)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the decomposition into low and high sites, write
+\[
+ H'_P-E=D-K,\qquad
+ D^{-1}=\begin{pmatrix}R_0&0\\0&R_1\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&K_{01}\\K_{10}&K_{11}\end{pmatrix}.
+\]
+The low block of $D$ is the direct sum over low components $S$
+of $(2d\Id-A)_S-E$, since all internal low edges are unchanged.
+Translating each component to contain $0$ in \eqref{eq:exset} gives
+$\|R_0\|\le\lambda^{1/4}$. Also $R_1=(2d+\lambda-E)^{-1}\Id$,
+so $\|R_1\|\le2/\lambda$, and the row sums of $|K(x,y)|$ are
+at most $2d$. In particular,
+\begin{align*}
+ D^{-1}KD^{-1}
+ &=\begin{pmatrix}
+   0 &R_0K_{01}R_1\\ R_1K_{10}R_0&R_1K_{11}R_1
+   \end{pmatrix},\\
+ \|D^{-1}KD^{-1}\|+\|(D^{-1}K)^2\|
+ &\le(1+2d)2d\big(4\lambda^{-3/4}+4\lambda^{-2}\big)
+ \le\lambda^{-1/2}
+\end{align*}
+for $\lambda_*(d)$ large. Although the corresponding bound on
+$\|D^{-1}K\|$ can grow, factoring $\Id-(D^{-1}K)^2$ gives
+\[
+ (H'_P-E)^{-1}
+ =\sum_{j\ge0}[(D^{-1}K)^2]^j(D^{-1}+D^{-1}KD^{-1}).
+\]
+The norm sum is at most
+$(\lambda^{1/4}+\lambda^{-1/2})/(1-\lambda^{-1/2})\le2\lambda^{1/4}$.
+The entries of $D^{-1}$ and $K$ vanish beyond distances $4r$ and $1$, respectively.
+Each paired factor and the final factor thus have range at most
+$8r+2\le10r$. At $(x,y)$ only $j\ge |x-y|/(10r)-1$ contribute,
+giving the bound
+$2\lambda^{1/4}\lambda^{-(|x-y|/(10r)-1)/2}
+ \le\lambda^{1-|x-y|/(20r)}$.
+\end{proof}
+
+\begin{remark}[Continuous completions]\label{rem:continuous}
+Take $x\in P\setminus W$, all other sites high, and
+$E\in(2d,4d)\setminus\cE_r$. For large $\lambda$ we have
+$E\in\I_\lambda(r)$. With $X=P\setminus\{x\}$ and $b=A_{X,x}$,
+\[
+ H_P-E=\begin{pmatrix}2d+\lambda V_x-E&-b^*\\-b&H_X-E\end{pmatrix},
+ \qquad 0\le b^*(H_X-E)^{-1}b\le\frac{2d}{\lambda-4d}.
+\]
+Indeed $H_X\ge\lambda\Id$ and $\|b\|_2^2\le2d$. Hence the choice
+\[
+ V_x=\lambda^{-1}\big(E-2d+b^*(H_X-E)^{-1}b\big)\in(0,1)
+\]
+annuls the Schur complement. The vector $(1,(H_X-E)^{-1}b)$ is a
+null vector of $H_P-E$, although \eqref{eq:initial} holds for all
+binary completions of the same wall data.
+\end{remark}
+
+\subsection{Cutting away cells}
+
+In a cube $U$ with $\mathcal P(U,F)$ select the cells $C$ satisfying
+\begin{equation}\label{eq:select}
+ C^{+r}\subset U\setminus F.
+\end{equation}
+Adjoin to $C$ all adjacent low components of $(W\cap U)\setminus F$
+and call the result $S(C)$. Then
+$S(C)\subset C^{+a}$, $\diam S(C)\le4r$ and
+$\partial^+S(C)\subset C^{+(a+1)}\subset U\setminus F$.
+By \eqref{eq:cell} different enlarged sets are nonadjacent and
+no outer neighbor belongs to another cell. Every outer neighbor
+is high, since a low wall neighbor would be part of an attached
+component. Thus both endpoints of each cut edge avoid $F$ and the
+outer endpoint is high. All these sets and edges are determined
+by $U,F$ and the wall values.
+
+For any binary assignment in $C$, Lemma~\ref{lem:initial} on
+$S(C)$ yields
+\begin{equation}\label{eq:piece-gap}
+ \dist(E,\sigma(H_{S(C)}))\ge\tfrac12\lambda^{-1/4}
+ \qquad(E\in\I_\lambda(r)).
+\end{equation}
+Finally, if $x\in U\setminus W$ and $\dist(x,U^c\cup F)>5r$, its
+cell is selected, since every point of $C^{+r}$ is within $4r$ of $x$.
+
+\section{Scales, coverings and the information revealed}\label{sec:mesh}
+
+For the proof of Proposition~\ref{prop:fixed} fix $\lambda\ge\lambda_*(d)$
+and $E\in\I_\lambda(r)$. As in the multiscale argument of
+\cite[Section~4]{Li22}, a test at one scale must leave enough
+randomness for the next. We specify both the changes allowed after a
+successful test and the variables on which the test depends.
+
+\subsection{Stability under restriction}
+
+Given a cube $P$ and the values on $(W\cap P)\cup F$, $F\subset P$,
+let $\cH(P,F)$ consist of the following real symmetric matrices.
+Complete the potential by arbitrary \emph{binary} values on the
+remaining sites of $P$ and form $H_P$. Allow independent symmetric
+changes of entries $-1$ to values in $[-1,0]$ on edges having a
+high endpoint in this completion and \emph{both} endpoints outside
+$F$. No other changes are allowed. In particular, reading a wall site
+fixes its potential but does not by itself protect its incident edges.
+Here $F$ records the additional freezing, which can overlap $W$.
+
+If $C\subset P$ is a cube and $F'\subset F\cap C$, with the inherited
+values on $(W\cap C)\cup F'$, then
+\begin{equation}\label{eq:restrict}
+ B\in\cH(P,F)\quad\Longrightarrow\quad B_C\in\cH(C,F').
+\end{equation}
+The restricted completion respects the prescribed sites and every
+altered internal edge still has a high endpoint and avoids $F'$.
+This argument also applies when a face of $C$ crosses a cell.
+
+For side $s$ and rate $\mu$, we shall certify $\mathcal P(P,F)$
+together with
+\begin{equation}\label{eq:stable}
+ |(B-E)^{-1}(x,y)|\le\lambda^{s^{1-\alpha}-\mu|x-y|}
+ \qquad(x,y\in P,\ B\in\cH(P,F)).
+\end{equation}
+The test uses finitely many queries of the potential. A box is good
+if it passes and bad if it fails, even if \eqref{eq:stable} happens to hold.
+
+\subsection{The scales}
+
+Fix
+\[
+ \beta=1-6\alpha=0.994,\qquad
+ M=\min\{j\ge1:\beta^j\le1/32\},\qquad
+ 0<\upsilon<\frac{c_0}{2(d+\kappa)},
+\]
+with $c_0$ as in \eqref{eq:initial-tail}. Begin with an arbitrary
+target cube $P_*$ of dyadic side $L_t>e^{\upsilon r}$. Construct
+the list $L_1,\ldots,L_t$ backwards by
+\begin{equation}\label{eq:scales}
+ L_{i-1}=2^{\lfloor\beta\log_2 L_i\rfloor},\qquad
+ \tfrac12 L_i^\beta<L_{i-1}\le L_i^\beta .
+\end{equation}
+Label the first side at most $e^{\upsilon r}$ by $M$ and continue
+for $M-1$ more steps. For $1\le j<i$, the accumulated rounding
+error satisfies
+\begin{equation}\label{eq:round}
+ 0\le\beta^j\log L_i-\log L_{i-j}
+ \le(\log2)\sum_{a=0}^{j-1}\beta^a\le\frac{\log2}{1-\beta}.
+\end{equation}
+In particular $\log L_1\ge\beta^M\upsilon r-(\log2)/(1-\beta)$,
+so for large $r$
+\begin{equation}\label{eq:first}
+ L_i\ge L_1\ge e^{c_*r},\qquad c_*=\tfrac12\upsilon\beta^M .
+\end{equation}
+The sides grow at least by a factor two, uniformly in the choice
+of $P_*$. Define the decay rates by
+\begin{equation}\label{eq:rate}
+ m_i=\frac1{20r}\quad(i\le M),\qquad
+ m_i=m_{i-1}-L_{i-1}^{-\alpha/2}\quad(i>M).
+\end{equation}
+The total loss is uniform in the length of the list, since
+\[
+ \sum_{i=1}^t L_i^{-\alpha/2}
+ \le\frac{e^{-c_*r\alpha/2}}{1-2^{-\alpha/2}}\le\frac1{40r},
+ \qquad m\le m_i\le 1 .
+\]
+
+\subsection{Meshes and enclosures}
+
+Measure mesh coordinates from the lower corner of $P_*$, leaving
+the wall unchanged. For each dyadic $s\ge8$ use the cubes of side
+$s$ inside $P_*$ with lower corner in $(s/8)\Z^d$ in these coordinates.
+Those of side $L_i$ are called level-$i$ boxes.
+A mesh cube $P$ of side $S\ge s$ contains at most
+$(1+8(S-s)/s)^d$ mesh cubes of side $s$. Each $s$-cube intersects
+at most $15^d$ such cubes, including itself, since intersecting lower
+corners differ by at most seven mesh steps in each coordinate.
+
+For every $x\in P$ one can choose a mesh cube $C$ of side $s$ with
+\begin{equation}\label{eq:deepcover}
+ x\in C\subset P,\qquad \dist(x,P\setminus C)\ge s/3.
+\end{equation}
+In a coordinate where $P$ starts at $a$, round $x_i-(s-1)/2$
+to the nearest multiple of $s/8$ and clip it to $[a,a+S-s]$.
+Both endpoints lie on the mesh. Without clipping, the distance to
+any exterior site across the corresponding faces is at least
+$(s+1)/2-s/16$. Clipping removes the exterior on one side within
+$P$ and increases the distance on the other. We call this a deep
+choice at $x$ relative to $P$.
+
+\begin{lemma}[Enclosures]\label{lem:enclose}
+Let $P$ be a level-$k$ box of side $L=L_k$, $k>1$, and
+$\ell=L_{k-1}$. For fixed $N$ and sufficiently large $L$,
+any family of at most $N$ marked level-$(k-1)$ boxes in $P$ can
+be covered by at most $N$ mesh cubes $U\subset P$ of a common dyadic
+side $q$ satisfying
+\begin{equation}\label{eq:enclose}
+ L^{1-3\alpha}\le q\le\ct_N L^{1-3\alpha}.
+\end{equation}
+Distinct $U$ have distance greater than two. Each marked $C$ lies
+in one $U$ with $\dist(C,P\setminus U)\ge q/8$.
+\end{lemma}
+\begin{proof}
+Choose one representative site per mark. Starting at the smallest
+dyadic side at least $L^{1-3\alpha}$, take $1+\binom N2$ candidates
+in ratio $64$. The intervals $[q/8,4q]$ are disjoint. Some candidate
+therefore has no pair distance in its interval. For large $L$,
+$\ell/q\le L^{-3\alpha}\le1/64$ and $q\le L/2$.
+Distance $<q/8$ defines equivalence classes on the representatives,
+since two such distances sum to less than $q/4$ and the intervening
+range is excluded. Make a deep choice of side $q$ at one representative
+of each class. Every mark in that class has relative depth at least
+$q/3-q/8-\ell>q/8$. Distinct chosen representatives are more than
+$4q$ apart, so the selected cubes are separated by more than $2q$.
+All choices can be made deterministically, with the empty collection
+for no marks.
+\end{proof}
+
+\subsection{Local tests and their histories}
+
+Choose an integer $b_0$ and then $N$ by
+\begin{equation}\label{eq:budget}
+ \kappa b_0\beta^M/4>d+\kappa+1,\qquad N=15^d(b_0-1).
+\end{equation}
+Among more than $N$ distinct mesh boxes of one side, greedy removal
+of all boxes intersecting a chosen one yields $b_0$ disjoint boxes.
+
+Each test returns success or failure and a family $\cU(P)$ of at most
+$N$ enclosures. At levels $k\le M$ it reads $W\cap P$, returns the
+empty family and succeeds exactly on $\mathcal P(P,\varnothing)$.
+For a level-$k$ box $P$, $k>M$, the rule is as follows.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Read $W\cap P$ and run the tests of all lower level boxes
+contained in $P$ in increasing order of level. A subtest uses only
+the answers to its own queries, even when other values are available.
+Denote the earlier enclosures collectively by their union
+\begin{equation}\label{eq:past}
+ F^-(P)=\bigcup_{j<k}\ \bigcup_{\substack{P'\subset P\\
+                 P'\ \mathrm{of\ level}\ j}}\ \bigcup_{U\in\cU(P')} U .
+\end{equation}
+\item Call $P$ ready if, for each $k-M+1\le j\le k$, every level-$j$
+box $P'\subset P$, including $P$ itself when $j=k$, contains at
+most $N$ bad level-$(j-1)$ boxes. Otherwise return failure with
+$\cU(P)=\varnothing$.
+\item If $P$ is ready, mark the bad level-$(k-1)$ boxes in it and
+take $\cU(P)$ from Lemma~\ref{lem:enclose}. Read \emph{all} sites
+of all these enclosures, even if a failure has already been found.
+Return success precisely when
+\begin{equation}\label{eq:deftest}
+ \|(H_U-E)^{-1}\|\le\lambda^{B_L}\quad(U\in\cU(P)),\qquad
+ B_L=L^{1-4\alpha},\quad L=L_k .
+\end{equation}
+\end{enumerate}
+
+Define $F(P)=F^-(P)\cup\bigcup_{U\in\cU(P)}U$, with $F^-(P)=\varnothing$
+at the initial levels. By \eqref{eq:past}, $F(P')\subset F^-(P)$ for
+every lower level box $P'\subset P$. The outcome for any box is a
+function of its own potential alone, so disjoint boxes have independent
+outcomes.
+
+Consider the test of $P$ run on its own, up to the selection of its
+enclosures and before the new queries in (iii). For a possible full
+history $\mathfrak h$, the queried set $A=A(\mathfrak h)$ equals
+$(W\cap P)\cup F^-(P)$, since each earlier test reads all its
+enclosures. With tie rules and query order fixed, any assignment
+agreeing with the answers $v_A$ repeats the first query, then the
+second, and inductively the whole history, including repeated queries.
+Thus $\{\text{history}=\mathfrak h\}=\{V|_A=v_A\}$. For
+$T\subset P\setminus A$ and $w\in\{0,1\}^T$,
+\begin{equation}\label{eq:history}
+ \PP(V|_T=w\mid\mathfrak h)
+ =\frac{\PP(V|_A=v_A,V|_T=w)}{\PP(V|_A=v_A)}
+ =\prod_{x\in T}p^{1-w_x}(1-p)^{w_x}.
+\end{equation}
+One may further reveal any subset chosen from this history and use
+the same formula on the rest. Conditioning also on information from
+tests outside this run could reveal some of these variables.
+
+\section{The induction at a fixed energy}\label{sec:induction}
+
+We prove two assertions for each level-$k$ box $P$ of side $L=L_k$.
+Success implies $\mathcal P(P,F(P))$ and \eqref{eq:stable} with
+$F=F(P)$ and $\mu=m_k$. Moreover,
+\[
+ \PP(P\text{ is bad})\le L^{-\kappa}.
+\]
+At levels $k\le M$ the low component bound of Section~\ref{sec:geometry}
+holds on success for all completions, and Lemma~\ref{lem:initial}
+gives stability since $L^{1-\alpha}\ge1$. By \eqref{eq:initial-tail},
+\[
+ L^\kappa\PP(P\text{ is bad})
+ \le\ct_0 L^{d+\kappa} e^{-c_0r}
+ \le\ct_0 e^{(\upsilon(d+\kappa)-c_0)r}\le\ct_0e^{-c_0r/2}\le1.
+\]
+Assume the two assertions below level $k>M$.
+
+\paragraph{Scale comparisons.}
+For $\ell=L_{k-1}$ and $s\ge1$ write $a_s=s^{1-\alpha}$.
+At the current level the enclosure side $q$ and the exponent $B_L$
+in \eqref{eq:deftest} satisfy, by \eqref{eq:scales} and \eqref{eq:enclose},
+\[
+ \tfrac12 L^{0.994}<\ell\le L^{0.994},\qquad
+ B_L=L^{0.996},\qquad L^{0.997}\le q\le\ct_N L^{0.997},
+ \qquad a_L=L^{0.999}.
+\]
+Thus $B_L/\ell\ge L^{2\alpha}$, $B_L/q\le L^{-\alpha}$
+and $q/a_L\le\ct_N L^{-2\alpha}$. The lower cutoff \eqref{eq:first}
+allows us to use these comparisons at every inductive step by making
+$r$ large, independently of $\lambda$.
+
+\subsection{Readiness and chains of bad boxes}
+
+For a particular level-$j$ parent in the readiness test, more than
+$N$ bad children would include $b_0$ disjoint ones. The possible
+families can be counted before any queries. Each prescribed disjoint
+family has probability at most $L_{j-1}^{-\kappa b_0}$ of being bad
+throughout. Thus the failure probability for this parent is at most
+\begin{align*}
+ \big(\ct_d (L_j/L_{j-1})^d L_{j-1}^{-\kappa}\big)^{b_0}
+ &\le\big(\ct_d 2^{d+\kappa} L_j^{d(1-\beta)-\beta\kappa}\big)^{b_0}
+ \le L_j^{-\kappa b_0/2},
+\end{align*}
+since $\beta\kappa-d(1-\beta)=0.2425d>\kappa/2$.
+There are at most $\ct_d M L^d$ parents. Throughout the last $M$
+descents, \eqref{eq:round} gives
+$L_{k-M}\ge 2^{-1/(1-\beta)}L^{\beta^M}\ge L^{\beta^M/2}$.
+Consequently \eqref{eq:budget} gives
+\begin{equation}\label{eq:ready}
+ \PP(P\text{ is not ready})
+ \le\ct_d M L^{d-\kappa b_0\beta^M/4}\le\tfrac12 L^{-\kappa}.
+\end{equation}
+
+Fix a history $\mathfrak h$ of a ready $P$ as in \eqref{eq:history},
+and abbreviate $F^-=F^-(P)$. We estimate the probability of
+failure of \eqref{eq:deftest} separately for each $U\in\cU(P)$.
+If the family is empty the test is vacuous. For one such $U$ let
+$D$ be the
+union of all bad $\ell$-boxes in $U$. Let $G$ be the union of the
+last boxes in all chains
+\[
+ U\supset C_1\supset\cdots\supset C_M,\qquad
+ C_i\text{ a bad level-$(k-i)$ box}.
+\]
+Here and below these are mesh boxes. The history fixes $D$ and $G$.
+Readiness bounds the number of choices of $C_1$ by $N$ using $P$
+as parent, and the number of choices of $C_{i+1}$ by $N$ for each
+$C_i$. Hence, allowing $G=\varnothing$,
+\begin{equation}\label{eq:rank-small}
+ G\subset D,\qquad |G|\le N^M L_{k-M}^d\le N^M L^{d/32},
+ \qquad \dist(D,P\setminus U)\ge q/8 .
+\end{equation}
+The last bound is the relative depth in Lemma~\ref{lem:enclose}.
+
+\subsection{Concentration throughout a cut}
+
+The larger set $D$ controls the change of an eigenvalue along a cut.
+The smaller set $G$ controls the number of eigenvalues after the cut.
+For these estimates let $b=\lambda^{-4a_\ell}$.
+
+\begin{lemma}[Concentration on nested bad boxes]\label{lem:concentration}
+For every $B\in\cH(U,F^-\cap U)$, every unit eigenvector $v$ at
+an eigenvalue $z$ with $|z-E|\le2b$ satisfies
+\begin{equation}\label{eq:concentrate}
+ \|v\|_{\ell^2(U\setminus D)}\le\lambda^{-5a_\ell/2},
+ \qquad \|v\|_{\ell^2(U\setminus G)}^2\le\tfrac12 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Starting with $C_0=U$, make successive deep choices at $x\in U$ of
+sides $L_{k-1},\ldots,L_{k-M}$, irrespective of their test outcomes.
+For $C=C_t$ of side $s=L_{k-t}$, \eqref{eq:deepcover} gives
+\[
+ \dist(x,U\setminus C)=\min_{1\le i\le t}
+ \dist(x,C_{i-1}\setminus C_i)\ge\min_{1\le i\le t}L_{k-i}/3=s/3.
+\]
+The first choice is good if $x\notin D$. At least one is good if
+$x\notin G$, since otherwise this chain would end in $G$.
+
+For a good choice $C$ of level $j$, $F(C)\subset F^-\cap C$ and
+\eqref{eq:restrict} puts $B_C$ in $\cH(C,F(C))$. Let
+$R_C=(B_C-E)^{-1}$. By restriction and the induction hypothesis,
+\begin{align*}
+ v(x)
+ &=(z-E)\sum_{w\in C} R_C(x,w)v(w)
+ -\sum_{\substack{w\in C,\,w'\in U\setminus C\\w\sim w'}}
+             R_C(x,w)B(w,w')v(w'),\\
+ |v(x)|
+ &\le s^d\lambda^{a_s}
+       \big(2b+2d\lambda^{-m_j(s/3-1)}\big)
+ \le (2+2d)s^d\lambda^{-3a_s}.
+\end{align*}
+Indeed $s\le\ell$, so $b\le\lambda^{-4a_s}$, while
+\[
+ \frac{m_j(s/3-1)}{a_s}\ge\frac{s^\alpha}{160r}
+ \ge\frac{e^{c_*r\alpha}}{160r}\ge4
+\]
+by \eqref{eq:first} and \eqref{eq:rate}. Also
+$\log_2((2+2d)L^{3d/2})\le L^{(1-\alpha)\beta^M/2}/2
+\le a_s/2$ for large $r$. Thus $|U|^{1/2}|v(x)|\le
+\lambda^{-5a_s/2}$. Taking $s=\ell$ off $D$ and using
+$s\ge L_{k-M}$ off $G$ proves \eqref{eq:concentrate}.
+\end{proof}
+
+\paragraph{A wall condition inherited from good boxes.}
+For $Y=P$ or any $Y\in\cU(P)$ let $D_Y$ be the union of its bad
+$\ell$-boxes. In all cases, including $Y=P$ with no enclosures,
+\begin{equation}\label{eq:inherit}
+ \mathcal P\big(Y,(F^-\cap Y)\cup D_Y\big)\quad\text{holds}.
+\end{equation}
+Otherwise a low wall path avoiding $F^-\cup D_Y$ starts at some
+$x$ and reaches distance $a$ from $x$. Stop it at the first such
+visit. A deep $\ell$-box $C\subset Y$ at $x$ contains the stopped
+path since $a<\ell/3$. It is good since $x\notin D_Y$. But the path
+avoids $F(C)\subset F^-$, contradicting $\mathcal P(C,F(C))$.
+
+\subsection{The conditional matrix and its free sites}
+
+Apply \eqref{eq:select} to $U$ with $F=(F^-\cap U)\cup D$ using
+\eqref{eq:inherit}. Denote the selected cells by $C^{(i)}$, their
+union by $\Sigma$, their enlargements by $S_i=S(C^{(i)})$, and let
+$X=U\setminus\bigcup_i S_i$. These sets are determined by $\mathfrak h$.
+For this enclosure alone further prescribe $V|_{U\setminus\Sigma}=\omega_0$
+consistently with $\mathfrak h$. Since $\Sigma\cap(W\cup F^-)=\varnothing$,
+\eqref{eq:history} gives, for every $\varepsilon\in\{0,1\}^\Sigma$,
+\[
+ \PP(V|_\Sigma=\varepsilon\mid\mathfrak h,V|_{U\setminus\Sigma}=\omega_0)
+ =\prod_{x\in\Sigma}p^{1-\varepsilon_x}(1-p)^{\varepsilon_x}.
+\]
+All estimates below for this $U$ are uniform in $\omega_0$.
+
+In the notation of Section~\ref{sec:count}, take $B=H_U$. On each
+edge leaving an $S_i$ replace $-1$ by $-(1-\xi)$, $0\le\xi\le1$.
+The matrix $T=B^1-B$ is fixed, and
+\[
+ B^\xi=B+\xi T\in\cH(U,F^-\cap U),\qquad
+ B^1=H_X\oplus\bigoplus_i H_{S_i}
+\]
+for every assignment on $\Sigma$. Indeed each changed edge has
+a high wall endpoint and both ends avoid $F^-\cup D$. Neither
+the partition nor any known potential changes along this path.
+By \eqref{eq:piece-gap} the small blocks have distance at least
+$\lambda^{-1/4}/2>b$ from $E$. Since $T$ is supported on
+$(U\setminus D)^2$ and $\|T\|\le2d$, every eigenvector as in
+Lemma~\ref{lem:concentration} for $B^\xi$ satisfies
+\[
+ |v^*Tv|\le2d\|v\|_{\ell^2(U\setminus D)}^2
+ \le2d\lambda^{-5a_\ell}\le b/4 .
+\]
+For the fixed block $H_X$, extend an orthonormal family
+$v_1,\ldots,v_t$ of eigenvectors in $[E-b,E+b]$ by zero to $U$.
+These are eigenvectors of $B^1$. By \eqref{eq:concentrate} and
+Bessel's inequality,
+\[
+ \frac t2\le\sum_{\nu=1}^t\sum_{x\in G}|v_\nu(x)|^2
+ =\sum_{x\in G}\sum_{\nu=1}^t|\langle\delta_x,v_\nu\rangle|^2
+ \le\sum_{x\in G}\|\delta_x\|_2^2=|G|.
+\]
+In particular
+\begin{equation}\label{eq:rank-cut}
+ \Tr\ind_{[E-b,E+b]}(H_X)\le2|G|.
+\end{equation}
+
+\paragraph{Counting visits to frozen sites.}
+Suppose $Q_{2\ell}(z_0)\subset U\setminus D$. The final observation
+of Section~\ref{sec:geometry} gives
+\begin{equation}\label{eq:free}
+ Q_\ell(z_0)\setminus\Sigma\subset W\cup(F^-)^{+5r}.
+\end{equation}
+Indeed the distance from $Q_\ell(z_0)$ to $U^c\cup D$ exceeds $5r$.
+The left side is the actual frozen set for continuation. The right
+side only serves to count chain visits.
+
+Consider an $e_1$-chain of length $t\ge\chi\ell$ in $Q_\ell(z_0)$.
+At level $j<k$, divide it into at most $1+t/L_j$ segments of at
+most $L_j$ steps each. Each segment has diameter at most $2L_j$.
+The lower corner of a level-$j$ parent within $5r$ of a segment
+lies in a cube of side at most $4L_j+10r+1$. Thus the mesh spacing
+$L_j/8$ allows at most $\ct_d$ such parents per segment. Each parent
+contributes at most $N$ enclosures to \eqref{eq:past}. Strict increase
+of the first coordinate bounds the number of visits to the
+$5r$-neighborhood of one enclosure by
+$\ct_N L_j^{1-3\alpha}+10r+1\le\ct'_N L_j^{1-3\alpha}$.
+The total number of visits to $(F^-)^{+5r}$ is therefore at most
+\begin{align*}
+ \ct_{d,N}\sum_{j<k}(1+t/L_j)L_j^{1-3\alpha}
+ &\le\ct'_{d,N}\big(\ell^{1-3\alpha}+t L_1^{-3\alpha}\big)\\
+ &\le\ct'_{d,N}t(1+\chi^{-1})e^{-3\alpha c_*r}\le t/8 ,
+\end{align*}
+where the two geometric series are summed from opposite ends.
+As $\chi\ell\ge r$, \eqref{eq:wall-chain} and \eqref{eq:free}
+together imply \eqref{eq:chain}.
+
+\subsection{Escape from the bad boxes and the conditional probability}
+
+Take $s_L=\lambda^{-B_L}$. Before applying Lemma~\ref{lem:pduc}
+we locate a cube on which the growth hypothesis can be imposed.
+Only the uncut operator is used here.
+
+\begin{lemma}[An interior starting point]\label{lem:escape}
+Let $H_Uu=zu$, $|z-E|\le s_L$, and $u\ne0$. There is a $z_0$ with
+\begin{equation}\label{eq:escape}
+ Q_{2\ell}(z_0)\subset U\setminus D,\qquad
+ |u(z_0)|\ge\lambda^{-K_0\ell}\|u\|_\infty,
+ \qquad K_0=K_0(d,N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the directed escape of \cite[Lemma~4.1]{LLZ26} with distances
+measured from the faces of $U$. Start at a maximum point $x$ of $|u|$
+and choose $\sigma\in\{-1,1\}$ toward the farther first-coordinate
+face. Let $A_1=2^{d+4}(N+1)$. For some integer
+$t\in[2^{d+1}\ell,A_1\ell]$ the slab
+\[
+ \{v:|v_1-(x_1+\sigma t)|\le2^{d+1}\ell\}
+\]
+misses $D$. In fact each bad $\ell$-box rules out at most
+$(2^{d+2}+2)\ell$ choices, and
+$N(2^{d+2}+2)<A_1-2^{d+1}$.
+
+Use \eqref{eq:forward} in direction $\sigma e_1$ until the advance
+first reaches $t$, with overshoot at most one. For $i=2,\ldots,d$,
+choose at the start of that stage the sign toward the farther
+$i$-face and take $n_i=2^{d-i+1}\ell$ steps in that direction.
+Each step advances one or two along its axis and changes each other
+coordinate by at most one. The forward neighbor needed for the equation
+is available throughout, since the initial distance to the farther
+face at each stage is at least $(q-1)/2>2(A_1+2^d)\ell$.
+With Dirichlet zero extension a nonzero successor lies in $U$.
+
+After stage $i\ge2$ both $i$-face margins are at least $n_i$, and
+$\sum_{j>i}n_j=n_i-2\ell$. The first coordinate subsequently drifts
+by at most $\sum_{i=2}^d n_i=(2^d-2)\ell$. Thus its final margins
+are at least $2\ell$, and the final cube of radius $2\ell$ stays
+in the chosen slab since $1+(2^d-2)\ell+2\ell\le2^{d+1}\ell$.
+There were at most $(A_1+2^d)\ell$ steps, each costing at most
+$\lambda^{D_*}$ in amplitude. This proves \eqref{eq:escape} with
+$K_0=D_*(A_1+2^d)$, where $D_*=8d$.
+\end{proof}
+
+Apply Lemma~\ref{lem:pduc} with $K=K_0$ at every geometrically
+eligible $z_0$ in \eqref{eq:escape}. The exact frozen set is
+$Q_\ell(z_0)\setminus\Sigma$ with values prescribed in the further
+reveal. Equation \eqref{eq:chain} was just verified and the remaining
+variables have the required product law. Write $\ct_{\mathrm{uc}}$
+for the continuation constant. Since $B_L/\ell\ge L^{2\alpha}$,
+$s_L\le\lambda^{-\ct_{\mathrm{uc}}\ell}$ for large $r$. For any real
+unit eigenvector in the specified window, \eqref{eq:escape} gives
+\[
+ 0<\|u\|_{\ell^\infty(Q_\ell(z_0))}
+ \le\|u\|_\infty\le\lambda^{K_0\ell}|u(z_0)|,\qquad
+ \|u\|_\infty\ge |U|^{-1/2}\ge L^{-d/2}\ge\lambda^{-\ell}.
+\]
+The equation holds on $Q_{\ell-1}(z_0)$ with the original hopping.
+Except with conditional probability at most $L^d e^{-\ell^{1/3}}$,
+all eligible centers satisfy the conclusion simultaneously.
+Thus every such eigenvector has at least $\ell^{15d/16}$ coordinates
+on $\Sigma$ of modulus at least
+\[
+ \lambda^{-\ct_{\mathrm{uc}}\ell}|u(z_0)|
+ \ge h:=\lambda^{-\ct_4\ell},\qquad
+ \ct_4=\ct_{\mathrm{uc}}+K_0+1.
+\]
+The choice of center can depend on the eigenvector.
+
+We apply Lemma~\ref{lem:count} with the following parameters, where
+the subscripts distinguish them from the geometric scales and indices,
+\[
+ k_{\mathrm{count}}=2|G|,\quad M_{\mathrm{count}}=r^d,\quad
+ n=|\Sigma|\le L^d,\quad q_{\mathrm{count}}=\ell^{15d/16}.
+\]
+The first two bounds follow from \eqref{eq:rank-cut} and
+$|S_i\cap\Sigma|=|C^{(i)}|\le r^d$. Since $B_L/\ell\ge L^{2\alpha}$,
+\[
+ B_L\ge4a_\ell+4\ct_4\ell+7,\qquad
+ s_L\le\lambda^{-4a_\ell-4\ct_4\ell-7}\le bh^4/128 .
+\]
+Failure of \eqref{eq:deftest} for $U$ implies
+$\dist(E,\sigma(H_U))\le s_L$ and supplies a real unit eigenvector.
+By \eqref{eq:wegner} its conditional probability is at most
+\begin{equation}\label{eq:failure}
+ L^d e^{-\ell^{1/3}}
+ +\frac{4|G|r^{d/2}L^{d/2}\ell^{-15d/16}}{\sqrt{p(1-p)}} .
+\end{equation}
+Inserting \eqref{eq:rank-small} and \eqref{eq:scales} gives
+\begin{align*}
+ |G|r^{d/2}L^{d/2}\ell^{-15d/16}
+ &\le N^M2^{15d/16}r^{d/2}
+       L^{d(1/32+1/2-15\beta/16)}\\
+ &= N^M2^{15d/16}r^{d/2}L^{-0.400625d}.
+\end{align*}
+By \eqref{eq:first}, $r\le c_*^{-1}\log L$. Since
+$(\log L)^{d/2}L^{-(0.400625-1/3)d}\to0$ and
+$L^{4d/3}e^{-\ell^{1/3}}\to0$, \eqref{eq:failure} is at most
+$L^{-d/3}$ for large $r$. If $\mathcal R_U$ denotes failure in $U$ and
+$Y_U=V|_{U\setminus\Sigma}$, then
+\[
+ \PP(\mathcal R_U\mid\mathfrak h)=
+ \sum_{\omega_0}\PP(\mathcal R_U\mid\mathfrak h,Y_U=\omega_0)
+           \PP(Y_U=\omega_0\mid\mathfrak h)\le L^{-d/3},
+\]
+where only possible assignments are included. The history already
+fixes $\cU(P)$, so summing over its members and using \eqref{eq:ready} yields
+\[
+ \PP(P\text{ is bad})\le\tfrac12 L^{-\kappa}+NL^{-d/3}
+ =L^{-\kappa}\big(\tfrac12+NL^{-d/12}\big)\le L^{-\kappa}.
+\]
+
+\subsection{Gluing the Green functions}
+
+Suppose $P$ succeeds. Let $\cD$ be the union of all its bad
+$\ell$-boxes and $\cU_*=\bigcup_{U\in\cU(P)}U$. Since
+$\cD\subset\cU_*\subset F(P)$, \eqref{eq:inherit} on $P$ gives
+$\mathcal P(P,F(P))$. Fix any $B\in\cH(P,F(P))$. On each $U$
+we have $B_U=H_U$, since all its sites are frozen and no incident
+edge can be changed.
+
+On the complete graph on $P$ give a jump from $x$ to $x'$ the cost
+$|x-x'|$, except that a jump within any one $U^{+1}\cap P$ costs
+zero. The least path cost $\rho(x,x')$ is a pseudometric. Shortcutting
+between the first and last visits to each enlarged enclosure leaves
+at most $N$ free jumps of length at most $q+2$. Thus
+\[
+ |x-x'|-N(q+2)\le\rho(x,x')\le|x-x'|.
+\]
+To pay for the norm of the inverse inside an enclosure define
+\[
+ \phi(x)=\min\{2B_L,\ \zeta\dist(x,P\setminus\cU_*)\},
+ \qquad\zeta=16B_L/q .
+\]
+Here $Nq^d<L^d$ for large $L$. The function is $\zeta$-Lipschitz,
+equals $2B_L$ on $\cD$ by the depth $q/8$, and vanishes outside
+$\cU_*$. With no enclosures use $\rho(x,x')=|x-x'|$,
+$\phi=\zeta=0$ and omit the costs involving $q$.
+
+For fixed $y\in P$ consider any solution of $(B-E)u=f\delta_y$,
+where $f$ is a scalar. Define
+\[
+ W_y(x)=\lambda^{m_k\rho(x,y)-\phi(x)},\qquad
+ Z=\max_{x\in P}W_y(x)|u(x)|.
+\]
+If $x\notin\cD$, make a deep choice of a good $\ell$-box $C$ at $x$.
+By \eqref{eq:restrict} its inverse $R_C=(B_C-E)^{-1}$ satisfies
+\eqref{eq:stable} at rate $m_{k-1}$. Extending $R_C$ by zero off
+$C\times C$ and restricting the equation to $C$ gives
+\[
+ W_y(x)|u(x)|\le
+ W_y(x)|R_C(x,y)f|
+ + Z\sum_{\substack{w\in C,\,w'\in P\setminus C\\w\sim w'}}
+      |R_C(x,w)|\,\frac{W_y(x)}{W_y(w')},
+\]
+where the first term is at most
+$\lambda^{a_\ell}|f|$ since $m_k\rho(x,y)\le m_{k-1}|x-y|$.
+For an exit edge, $t'=|x-w|\ge\ell/3-1\ge\ell/4$ and
+\[
+ \log_\lambda\frac{W_y(x)}{W_y(w')}
+ \le m_k\rho(x,w')+\zeta|x-w'|\le(m_k+\zeta)(t'+1).
+\]
+By \eqref{eq:rate} and $\ell\le L^\beta$,
+\[
+ \frac{\zeta}{m_{k-1}-m_k}\le16L^{-\alpha}\ell^{\alpha/2}
+ \le16L^{-\alpha(1-\beta/2)}\le\tfrac12.
+\]
+It follows that the exponent in each summand is at most
+\begin{align*}
+ a_\ell-m_{k-1}t'+(m_k+\zeta)(t'+1)
+ &\le a_\ell-\tfrac12\ell^{-\alpha/2}t'+2\\
+ &\le\ell^{1-\alpha/2}
+       \big(\ell^{-\alpha/2}-\tfrac18+2\ell^{-1+\alpha/2}\big)
+ \le-\ell^{1-\alpha/2}/16 .
+\end{align*}
+The entire sum is bounded by $2d\ell^d2^{-\ell^{1-\alpha/2}/16}\le1/2$.
+
+For $x\in\cD$ use the enclosure $U$ containing its marked box.
+If $y\in U$, $\rho(x,y)=0$. For every exterior neighbor
+$w'\in P\setminus U$ of $U$, $\rho(x,w')=0$ implies
+$\rho(w',y)=\rho(x,y)$, and separation gives $\phi(w')=0$.
+Thus the weight ratio at an exit is $\lambda^{-2B_L}$.
+Restriction to $U$ and \eqref{eq:deftest} give
+\[
+ W_y(x)|u(x)|\le
+ \lambda^{-2B_L}\lambda^{B_L}(|f|+2d q^d Z)\le |f|+Z/2 .
+\]
+In both cases $Z\le\lambda^{a_\ell}|f|+Z/2$. First take $f=0$.
+Every null vector vanishes, so $B-E$ is invertible. Taking $f=1$
+for its $y$-th inverse column now gives
+\[
+ |(B-E)^{-1}(x,y)|\le
+ 2\lambda^{a_\ell+2B_L+N(q+2)-m_k|x-y|}.
+\]
+Since $\log_\lambda 2\le1$ and
+\[
+ \frac{1+a_\ell+2B_L+N(q+2)}{a_L}
+ \le\frac{1+2N}{a_L}+L^{-(1-\beta)(1-\alpha)}
+           +2L^{-3\alpha}+N\ct_N L^{-2\alpha}=o(1),
+\]
+this proves \eqref{eq:stable} at level $k$ and completes the induction.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:fixed}]
+For fixed $d,p$ choose the numerical exponents, $J,\chi,M,\upsilon$,
+then $b_0,N$ and the constants of Lemma~\ref{lem:escape} and
+Lemma~\ref{lem:pduc}. All restrictions on $r$ above hold for every
+sufficiently large integer by \eqref{eq:first}, uniformly for
+$\lambda\ge\lambda_*(d)$. Fix such an $r$, then choose
+$\lambda_0\ge\lambda_*(d)$ with $2|\cE_r|\lambda_0^{-1/4}<4d$.
+Every dyadic side greater than $e^{\upsilon r}$ can serve as the
+target side. Since $H_{P_*}\in\cH(P_*,F(P_*))$ and $m_t\ge m$,
+the two induction assertions give \eqref{eq:fixed}.
+\end{proof}
+
+\section{From fixed energies to the infinite operator}\label{sec:infinite}
+
+Fix $\lambda\ge\lambda_0$ and let $I=\I_\lambda(r)$. We use only the
+original Dirichlet matrices in this section. We follow the spectral
+reduction of Bourgain and Kenig \cite{BK05} and its lattice version
+in Rangamani and Zhu \cite[Sections~6--7]{RZ25}. Our input
+\eqref{eq:fixed} is restricted to dyadic sides and includes boundary
+energies of the compact set $I$, so we give the reduction in full.
+
+We first approximate the energies
+of polynomially bounded solutions by eigenvalues of interior boxes.
+A bound on the ranks of spectral projections in short intervals reduces
+the number of energies to be tested in an independent exterior region.
+The event on which we make these reductions must work for all
+energies in $I$.
+
+\subsection{A finite test for common bad energies}
+For a cube $D$ of sufficiently large dyadic side $q$, let $\cB_D$ consist
+of the $E\in I$ for which $H_D-E$ is singular or
+\[
+ |(H_D-E)^{-1}(x,y)|\ge 2\lambda^{q^{1-\alpha}-m|x-y|}
+ \quad\text{for some }x,y\in D .
+\]
+We say that $D$ passes at $E$ if $E\in I\setminus\cB_D$.
+By Proposition~\ref{prop:fixed}, $\PP(E\in\cB_D)\le q^{-\kappa}$ for
+each fixed $E\in I$. For pairwise disjoint $D_1,\ldots,D_b$ of side
+$q$ we claim that
+\begin{equation}\label{eq:common}
+ \PP\left(\bigcap_{i=1}^b\cB_{D_i}\ne\varnothing\right)
+ \le \ct_d b q^{3d-\kappa(b-1)} .
+\end{equation}
+
+Indeed, let $P_D(t)=\det(H_D-t)$ and denote the $(x,y)$ entry of
+the adjugate by $C_{xy}(t)$. Including the zeros of $P_D$, we have
+\[
+ \cB_D=I\cap\bigcup_{x,y\in D}
+ \{t\in\R:C_{xy}(t)^2-4\lambda^{2q^{1-\alpha}-2m|x-y|}P_D(t)^2\ge0\}.
+\]
+Each polynomial has degree $2q^d$ and negative leading coefficient,
+so its nonnegative set is a union of at most $2q^d$ bounded closed
+intervals, including singletons. For each such interval $J$ meeting
+$I$, retain $\min(J\cap I)$, which exists by compactness. The list
+$\mathcal L_D$ thus obtained has at most $2q^{3d}$ entries and depends
+only on $V|_D$.
+
+If $t$ belongs to all the bad sets, choose an interval $J_i$ containing
+$t$ for each $D_i$. The number $\max_i\min(J_i\cap I)$ belongs to $I$,
+and lies between $\min(J_i\cap I)$ and $t$ for every $i$. It is therefore
+a common bad energy in one of the lists. For each fixed $i$, conditioning
+on $\mathscr F_i=\sigma(V_x:x\in D_i)$ fixes its list and leaves the
+other boxes independent with their original laws. Hence
+\begin{align*}
+ \PP\left(\bigcap_i\cB_{D_i}\ne\varnothing\right)
+ &\le \sum_{i=1}^b \E\left[
+   \sum_{t\in\mathcal L_{D_i}}
+   \prod_{j\ne i}\PP(t\in\cB_{D_j}\mid\mathscr F_i)\right]\\
+ &\le b\,(2q^{3d})(q^{-\kappa})^{b-1}.
+\end{align*}
+Here $t$ is fixed by the values on $D_i$ alone. All lists have only
+finitely many possible realizations.
+
+\subsection{Interior spectra and polynomially bounded solutions}
+Fix $z_*\in\Z^d$ and use the meshes of Section~\ref{sec:mesh} relative
+to $z_*$ on the whole lattice. The rounding in \eqref{eq:deepcover}
+applies also in $\Z^d$ and in a cube of side a multiple of $q$ with
+lower corner on the $q/8$ mesh. For either domain $\Lambda$, suppose
+$H_\Lambda u=E'u$ pointwise and a cube $D\subset\Lambda$ of side
+$q$ passes at $E$.
+With $G_D=(H_D-E)^{-1}$, restriction to $D$ gives
+\[
+ u(x)=(E'-E)\sum_{w\in D}G_D(x,w)u(w)
+ +\sum_{\substack{w\in D,\,v\in\Lambda\setminus D\\w\sim v}}
+       G_D(x,w)u(v).
+\]
+If $x\in D$ and $\dist(x,\Lambda\setminus D)\ge q/3$, every $w$ in
+the second sum satisfies $|x-w|\ge q/3-1$. Consequently
+\begin{equation}\label{eq:sl-local}
+ |u(x)|\le \ct_d q^d\lambda^{q^{1-\alpha}}
+  \big(|E'-E|+\lambda^{-m(q/3-1)}\big)
+  \max_{v\in D^{+1}\cap\Lambda}|u(v)|.
+\end{equation}
+Let $c_1=m/100$. For $q$ large,
+$q^{1-\alpha}+\log_\lambda(4\ct_d q^d)\le c_1q/2$
+and $m(q/3-1)\ge5c_1q$. Thus the factor multiplying the maximum
+is at most $\lambda^{-4c_1q}$ for $E'=E$, and at most
+$\lambda^{-c_1q/2}$ for $|E'-E|\le3\lambda^{-c_1q}$.
+
+Choose $d/(d+\kappa)<\rho<1$, then an integer $J'\ge1$ and finally
+an integer $b$ so that
+\[
+ \eta=\kappa\rho-d(1-\rho)>0,\quad
+ \theta=(J'+1)d\rho^{J'}<\kappa/2,\quad
+ b\eta>3d+\kappa+(d+2)\rho^{-J'} .
+\]
+For $R=2^n$ the sides and spectral tolerances are
+\[
+ q_j=2^{\lfloor\rho^j n\rfloor},\qquad
+ \delta_j=\lambda^{-c_1q_j}\qquad(0\le j\le J').
+\]
+In particular $R^{\rho^j}/2\le q_j\le R^{\rho^j}$ and
+$q_{j+1}\asymp q_j^\rho$. At each level take $b$ nested cubes
+with their outer vertex boundaries, indexed by $1\le i\le b$,
+\[
+ P_{j,i}=z_*+\{-4iq_j,\ldots,4iq_j-1\}^d,\quad
+ T_{j,i}=\partial^+P_{j,i}.
+\]
+Let $\mathcal S_n$ be the event that for every $j$ and every $E\in I$
+there is an $i$ with every mesh cube of side $q_j$ meeting $T_{j,i}$
+passing at $E$. There are at most $\ct_{d,b}$ such cubes per boundary,
+since they lie in $Q_{(4b+2)q_j}(z_*)$ and the mesh spacing is $q_j/8$.
+The radial distances on $T_{j,i}$ lie in $[4iq_j,4iq_j+1]$, so cubes
+meeting distinct boundaries at this level are disjoint. Failure at
+level $j$ supplies one cube per boundary with a common bad energy.
+By \eqref{eq:common},
+\[
+ \PP(\mathcal S_n^c)
+ \le \sum_{j=0}^{J'}(\ct_{d,b})^b\ct_d b\,q_j^{3d-\kappa(b-1)}
+ \le\ct R^{\rho^{J'}(3d+\kappa-b\kappa)} .
+\]
+The exponent is negative by the choice of $b$ and $\eta<\kappa$, giving summability in $n$.
+
+On $\mathcal S_n$ suppose $Hu=Eu$, $E\in I$, $u(z_*)\ne0$ and
+$|u(x)|\le\ct_u(1+|x-z_*|)^{a_u}$. For each $j$ choose a boundary
+as above. Every point on it lies deep in a passing cube, so
+\eqref{eq:sl-local} with $E'=E$ bounds the maximum on $T_{j,i}$ by
+$\ct_u(1+(4b+3)q_j)^{a_u}\lambda^{-4c_1q_j}$. For $P=P_{j,i}$
+the only terms in $(H_P-E)u|_P$ come from these neighbors. Hence
+\begin{align*}
+ \dist(E,\sigma(H_P))
+ &\le\frac{\|(H_P-E)u|_P\|_2}{\|u|_P\|_2}
+ \le\frac{2d|P|^{1/2}}{|u(z_*)|}\max_{v\in T_{j,i}}|u(v)|\\
+ &\le\frac{\ct_{d,b}q_j^{d/2}\ct_u(1+(4b+3)q_j)^{a_u}}{|u(z_*)|}
+             \lambda^{-4c_1q_j}\le\delta_j
+\end{align*}
+for $n$ sufficiently large depending on $u$, since $q_{J'}\to\infty$.
+Thus the interior spectra satisfy
+\begin{equation}\label{eq:near-list}
+ \Sigma_j=\bigcup_{i=1}^b\sigma(H_{P_{j,i}}),\qquad
+ \dist(E,\Sigma_j)\le\delta_j\qquad(0\le j\le J').
+\end{equation}
+
+\subsection{Ranks in short intervals}
+We construct an event $\mathcal R_n$ of probability at least
+$1-\ct R^{-2}$ on which, simultaneously for $j<J'$, $1\le i\le b$
+and $E\in I$,
+\begin{equation}\label{eq:rank-infinite}
+ \Tr\ind_{[E-3\delta_{j+1},E+3\delta_{j+1}]}(H_{P_{j,i}})
+ \le\ct q_{J'}^d .
+\end{equation}
+For each $\Lambda=P_{j,i}$ begin at level $j$ with $\Lambda$ alone.
+For $j\le h<J'$, the children of a level-$h$ box are all the mesh
+cubes of side $q_{h+1}$ it contains. There are at most
+$\ct_{d,b}(q_h/q_{h+1})^d$ children, including at the first subdivision
+where the parent has side $8iq_j$. All the meshes align for
+\eqref{eq:deepcover}. Let $\mathcal R_n$ exclude any parent with $b$
+pairwise disjoint children having a common bad energy. For a given
+parent, \eqref{eq:common} bounds the probability of this obstruction by
+\begin{equation}\label{eq:rank-error}
+ \ct(q_h/q_{h+1})^{db}q_{h+1}^{3d-\kappa(b-1)}
+ \le\ct q_h^{\rho(3d+\kappa)-b\eta}
+ \le\ct q_h^{3d+\kappa-b\eta}.
+\end{equation}
+Counting a given parent just once per $\Lambda$ and level gives
+at most $\ct R^d$ parents in total. As $q_h\ge R^{\rho^{J'}}/2$,
+\eqref{eq:rank-error} yields
+\[
+ \PP(\mathcal R_n^c)
+ \le\ct R^{d+\rho^{J'}(3d+\kappa-b\eta)}\le\ct R^{-2}.
+\]
+
+On $\mathcal R_n$, fix $E\in I$. At most $15^d(b-1)$ children of
+any one parent fail at $E$, by greedy selection of disjoint cubes.
+Starting at $\Lambda$, retain only the failing children at every
+subdivision. The union $G_E$ at the last level satisfies
+$|G_E|\le(15^db)^{J'-j}q_{J'}^d$.
+For $x\in\Lambda\setminus G_E$, successive deep choices at $x$
+must meet a passing cube $D$ of side $q_h$ for some $j<h\le J'$.
+The relative depths along the chain are all at least $q_h/3$,
+so $\dist(x,\Lambda\setminus D)\ge q_h/3$. For any unit eigenvector
+$v$ of $H_\Lambda$ in the interval in \eqref{eq:rank-infinite},
+its eigenvalue $E'$ satisfies $|E'-E|\le3\delta_{j+1}\le3\delta_h$.
+By \eqref{eq:sl-local},
+\[
+ \sum_{x\in\Lambda\setminus G_E}|v(x)|^2
+ \le |\Lambda|\lambda^{-c_1q_{J'}}\le\ct R^d\lambda^{-c_1q_{J'}}<1/2 .
+\]
+Summing over an orthonormal eigenbasis of the spectral subspace and
+applying Bessel's inequality on $G_E$ bounds its dimension by
+$2|G_E|$, proving \eqref{eq:rank-infinite} with multiplicities.
+
+\subsection{Candidate energies and the exterior estimate}
+The following sets use only the interior spectra in \eqref{eq:near-list}.
+Starting at the smallest scale, define
+\begin{align*}
+ F_{J'}&=\{e\in\Sigma_{J'}:\dist(e,I)\le\delta_{J'}\},\\
+ F_j&=\{e\in\Sigma_j:\dist(e,I)\le\delta_j,\quad
+                 \dist(e,F_{j+1})\le 2\delta_{j+1}\}\quad(j<J').
+\end{align*}
+Let $\pi(e)$ be a nearest point of $I$ to $e$, choosing the smaller one in case of a tie.
+If $e\in F_j$, $j<J'$, some $f\in F_{j+1}$ satisfies
+$|e-\pi(f)|\le|e-f|+\dist(f,I)\le3\delta_{j+1}$.
+On $\mathcal R_n$, \eqref{eq:rank-infinite} at $\pi(f)$ therefore
+gives $|F_j|\le\ct q_{J'}^d|F_{j+1}|$. Since
+$|F_{J'}|\le\sum_{i=1}^b(8iq_{J'})^d$,
+\begin{equation}\label{eq:short-list}
+ |\pi(F_0)|\le(\ct q_{J'}^d)^{J'+1}\le\ct R^\theta .
+\end{equation}
+Whenever \eqref{eq:near-list} holds, choose a nearest $e_j\in\Sigma_j$
+to $E$ for each $j$. Since $|e_j-e_{j+1}|\le\delta_j+\delta_{j+1}
+\le2\delta_{j+1}$, backward induction gives $e_j\in F_j$. In particular
+$E_0=\pi(e_0)$ satisfies $|E_0-E|\le2\delta_0$.
+
+Let $\mathscr A_n$ be generated by the bits in $Q_{(4b+2)R}(z_*)$.
+The events $\mathcal S_n,\mathcal R_n$ and the list $\pi(F_0)$ are
+$\mathscr A_n$-measurable. For $A_*=4b+6$ let $\mathcal D_n$ consist
+of the mesh cubes of side $R$ meeting the annulus
+\[
+ A_*R\le|x-z_*|\le2A_*R.
+\]
+There are at most $\ct_{d,b}$ such cubes, all disjoint from the
+interior $Q_{(4b+2)R}(z_*)$. On $\mathcal R_n$ independence from
+$\mathscr A_n$, \eqref{eq:fixed} and \eqref{eq:short-list} give
+\begin{align*}
+ \PP\big(\exists D\in\mathcal D_n:\cB_D\cap\pi(F_0)\ne\varnothing
+                \mid\mathscr A_n\big)
+ &\le \sum_{D\in\mathcal D_n}\sum_{t\in\pi(F_0)}
+       \PP(t\in\cB_D\mid\mathscr A_n)\\
+ &\le\ct R^{\theta-\kappa}.
+\end{align*}
+No independence among the exterior cubes is needed. Integrating on
+$\mathcal R_n$ and adding $\PP(\mathcal R_n^c)+\PP(\mathcal S_n^c)$
+gives a summable error. By Borel--Cantelli, almost surely both
+interior events hold and all exterior cubes pass at every listed
+energy for all large $n$. Intersect these events over $z_*\in\Z^d$.
+
+On this single event take any $E\in I$ and any nonzero polynomially
+bounded solution $u$ at $E$. Choose $z_*$ with $u(z_*)\ne0$.
+For all sufficiently large $n$, \eqref{eq:near-list} supplies
+$E_0\in\pi(F_0)$ as above. Every point in the annulus lies deep
+in a cube passing at $E_0$. Applying \eqref{eq:sl-local} with
+reference energy $E_0$ and equation energy $E$ yields
+\[
+ |u(x)|\le\ct_u(1+(2A_*+3)R)^{a_u}\lambda^{-c_1R/2}
+ \le\lambda^{-c_1R/4}\le\lambda^{-c_1|x-z_*|/(8A_*)}.
+\]
+The dyadic annuli cover all sufficiently distant sites. Enlarging
+the prefactor to change the origin and include the remaining sites
+gives the asserted decay with $c=c_1/(8A_*)$.
+
+\subsection{Spectral projections}\label{subsec:projections}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For a realization on the preceding event let $P(B)=\ind_B(H)$ and
+$\nu_{xy}(B)=\langle\delta_x,P(B)\delta_y\rangle$. Choose positive
+weights $w_x$ proportional to $(1+|x|)^{-d-1}$ with $\sum_x w_x=1$.
+The measure
+\[
+ \mu(B)=\sum_x w_x\nu_{xx}(B)=\sum_x w_x\|P(B)\delta_x\|_2^2
+\]
+vanishes exactly when $P(B)=0$. The Radon--Nikodym derivatives
+$k_{xy}=\dd\nu_{xy}/\dd\mu$ form a positive semidefinite kernel
+for $\mu$-almost every $E$, by testing finitely supported vectors
+with rational real and imaginary parts and using density.
+Monotone convergence and the two-by-two minors give
+\[
+ \sum_x w_xk_{xx}(E)=1,\qquad
+ |k_{xy}(E)|^2\le k_{xx}(E)k_{yy}(E)\le(w_xw_y)^{-1}.
+\]
+Taking matrix entries of $HP(B)=\int_B t\,\dd P(t)$ gives
+\[
+ \int_B\sum_v H(x,v)k_{vy}(t)\,\dd\mu(t)
+ =\sum_v H(x,v)\nu_{vy}(B)
+ =\int_B t k_{xy}(t)\,\dd\mu(t).
+\]
+Hence $\sum_v H(x,v)k_{vy}(E)=E k_{xy}(E)$ on a common set of
+full $\mu$-measure. Each sum is finite and
+there are only countably many pairs $x,y$.
+For such an $E\in I$ choose $y$ with $k_{yy}(E)>0$. The column
+$u(x)=k_{xy}(E)$ is a nonzero polynomially bounded solution, hence
+satisfies
+\[
+ 0<\sum_x |k_{xy}(E)|^2\le(\ct'_u)^2
+ \left(1+\sum_{n\ge1}\big((2n+1)^d-(2n-1)^d\big)
+                  \lambda^{-2cn}\right)<\infty .
+\]
+Thus $\mu$-almost every energy in $I$ is an eigenvalue.
+The set $\mathcal A$ of eigenvalues in $I$ is countable by
+separability. Thus $\mu(I\setminus\mathcal A)=0$ and
+\[
+ P(I)=\sum_{e\in\mathcal A}P(\{e\})
+ \quad\text{in the strong operator topology}.
+\]
+Each eigenvector is bounded, so the same decay holds for all of them
+at energies in $I$.
+
+\paragraph{Infinite rank on open intervals.}
+For each integer $\ell\ge1$ take infinitely many pairwise disjoint cubes
+of side $\ell$. Each has probability $p^{\ell^d}>0$ of being entirely low.
+By independence and Borel--Cantelli, on a single event of probability
+one there are infinitely many such low cubes for every $\ell$.
+Given a nonempty open interval $J\subset I$, take $E\in J$,
+$\varepsilon=\dist(E,\R\setminus J)>0$ and
+$\xi\in\R^d$ with $2d-2\sum_i\cos\xi_i=E$.
+On each such cube $D$ the unit vector
+$f_D(x)=\ell^{-d/2}\ind_D(x)e^{\ii\xi\cdot x}$ satisfies
+\[
+ \|(H-E)f_D\|_2^2\le\ct_d \ell^{d-1}\ell^{-d},\qquad
+ \|P(J)f_D\|_2^2\ge1-\varepsilon^{-2}\|(H-E)f_D\|_2^2\ge1/2
+\]
+for $\ell$ large. Indeed the residual is supported on the two vertex
+boundaries, with modulus at most $2d\,\ell^{-d/2}$ there, and the
+second inequality follows from the spectral theorem. If $P(J)$ had
+finite rank $t$ with orthonormal range basis
+$g_1,\ldots,g_t$, then for any $s$ disjoint such cubes we would have
+\[
+ \frac{s}{2}\le\sum_D\|P(J)f_D\|_2^2
+ =\sum_{a=1}^t\sum_D|\langle g_a,f_D\rangle|^2
+ \le\sum_{a=1}^t\|g_a\|_2^2=t .
+\]
+Since $s$ is arbitrary, the rank is infinite. The event providing
+the low cubes was chosen before $J$. Its intersection with the event
+of simultaneous decay proves the theorem.
+\end{proof}
+
+\section*{Statement on the use of AI}
+
+Given the maturity of localization theory, the author was convinced
+that the problem could be solved by combining the methods of
+Li~\cite{Li22} and Li, Liu and Zhang~\cite{LLZ26}.
+The author therefore asked a large language model (LLM) to study
+both papers. Drawing on these methods, the LLM derived the results
+presented in this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{AB87}
+M.~Aizenman and D.~J.~Barsky,
+\href{https://doi.org/10.1007/BF01212322}{\textit{Sharpness of the phase transition in percolation models}},
+Comm. Math. Phys. \textbf{108} (1987), 489--526.
+
+\bibitem{BK05}
+J.~Bourgain and C.~E.~Kenig,
+\href{https://doi.org/10.1007/s00222-004-0435-7}{\textit{On localization in the continuous Anderson--Bernoulli model in higher dimension}},
+Invent. Math. \textbf{161} (2005), 389--426.
+
+\bibitem{DCT15}
+H.~Duminil-Copin and V.~Tassion,
+\textit{A new proof of the sharpness of the phase transition for
+Bernoulli percolation on $\Z^d$}, \arxiv{1502.03051v1}, 2015.
+
+\bibitem{Li22}
+L.~Li, \href{https://doi.org/10.1007/s00220-022-04366-1}{\textit{Anderson--Bernoulli localization at large disorder on the 2D lattice}},
+Comm. Math. Phys. \textbf{393} (2022), 151--214.
+Numbering follows \arxiv{2002.11580v4}.
+
+\bibitem{LLZ26}
+L.~Li, S.~Liu and L.~Zhang,
+\textit{Localization near the edge for the lattice Anderson--Bernoulli
+model in general dimension}, \arxiv{2609.30209v2}, 2026.
+
+\bibitem{RZ25}
+N.~Rangamani and X.~Zhu,
+\href{https://doi.org/10.1063/5.0166292}{\textit{Dynamical localization for the singular Anderson model in $\Z^d$}},
+J. Math. Phys. \textbf{66} (2025), 023505.
+Numbering follows \arxiv{2307.01608v2}.
+
+\end{thebibliography}
+
+\end{document}
